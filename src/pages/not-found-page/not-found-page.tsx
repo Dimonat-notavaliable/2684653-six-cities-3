@@ -1,3 +1,6 @@
+import { NavLink } from 'react-router-dom';
+import { AppRoute } from '../../const';
+
 function NotFoundPage(): JSX.Element {
   return (
     <main className="page__main page__main--favorites page__main--favorites-empty">
@@ -7,7 +10,7 @@ function NotFoundPage(): JSX.Element {
           <div className="favorites__status-wrapper">
             <b className="favorites__status">404</b>
             <p className="favorites__status-description">Oops! This Page Not Found.</p>
-            <a href='/'>Return to main page</a>
+            <NavLink to={AppRoute.Root}>Return to main page</NavLink>
           </div>
         </section>
       </div>
