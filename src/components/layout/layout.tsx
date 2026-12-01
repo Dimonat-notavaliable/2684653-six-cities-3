@@ -29,7 +29,7 @@ function Layout() {
     <div className={`page${rootClassName}`}>
       <Header shouldRenderUser={shouldRenderUser} />
       <Outlet />
-      {shouldRenderFooter ? <Footer /> : null}
+      {shouldRenderFooter && <Footer />}
     </div>
   );
 }

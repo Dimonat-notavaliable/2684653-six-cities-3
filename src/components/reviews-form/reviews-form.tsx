@@ -1,11 +1,19 @@
-import { useState } from 'react';
+import { useState, ReactEventHandler } from 'react';
+
+const Ratings = [
+  {value: 5, title: 'perfect'},
+  {value: 4, title: 'good'},
+  {value: 3, title: 'not bad'},
+  {value: 2, title: 'badly'},
+  {value: 1, title: 'terribly'}
+];
 
 type StarInputProps = {
   id: string;
   value: number;
   title: string;
   checked?: boolean;
-  onChange?: () => void;
+  onChange?: ReactEventHandler<HTMLInputElement>;
 }
 
 function StarInput({id, value, title, checked, onChange}: StarInputProps): JSX.Element {
@@ -29,69 +37,54 @@ function StarInput({id, value, title, checked, onChange}: StarInputProps): JSX.E
   );
 }
 
-export default function ReviewForm() {
+export default function ReviewForm(): JSX.Element {
   const [userReview, setUserReview] = useState({
     rating: 0,
     review: ''
   });
 
+  const handleChange: ReactEventHandler<HTMLInputElement | HTMLTextAreaElement> = (evt) => {
+    const {name, value} = evt.currentTarget;
+    setUserReview({...userReview, [name]: value});
+  };
+
   return (
     <form className="reviews__form form" action="#" method="post">
       <label className="reviews__label form__label" htmlFor="review">Your review</label>
       <div className="reviews__rating-form form__rating">
-        <StarInput
-          id='5-stars'
-          value={5}
-          title='perfect'
-          checked={userReview.rating === 5}
-          onChange={() => setUserReview({...userReview, rating: 5})}
-        />
-
-        <StarInput
-          id='4-stars'
-          value={4}
-          title='good'
-          checked={userReview.rating === 4}
-          onChange={() => setUserReview({...userReview, rating: 4})}
-        />
-
-        <StarInput
-          id='3-stars'
-          value={3}
-          title='not bad'
-          checked={userReview.rating === 3}
-          onChange={() => setUserReview({...userReview, rating: 3})}
-        />
-
-        <StarInput
-          id='2-stars'
-          value={2}
-          title='badly'
-          checked={userReview.rating === 2}
-          onChange={() => setUserReview({...userReview, rating: 2})}
-        />
-
-        <StarInput
-          id='1-star'
-          value={1}
-          title='terribly'
-          checked={userReview.rating === 1}
-          onChange={() => setUserReview({...userReview, rating: 1})}
-        />
+        {
+          Ratings.map(
+            ({value, title}) => (
+              <StarInput
+                key={`${value}-stars`}
+                id={`${value}-stars`}
+                value={value}
+                title={title}
+                onChange={handleChange}
+              />
+            )
+          )
+        }
       </div>
       <textarea
         className="reviews__textarea form__textarea"
         id="review" name="review"
         placeholder="Tell how was your stay, what you like and what can be improved"
         value={userReview.review}
-        onChange={(e) => setUserReview({...userReview, review: e.target.value})}
+        onChange={handleChange}
       >
       </textarea>
       <div className="reviews__button-wrapper">
         <p className="reviews__help">
           To submit review please make sure to set <span className="reviews__star">rating</span> and describe your stay with at least <b className="reviews__text-amount">50 characters</b>.
         </p>
-        <button className="reviews__submit form__submit button" type="submit" disabled>Submit</button>
+        <button
+          className="reviews__submit form__submit button"
+          type="submit"
+          disabled={userReview.review.length < 50 || userReview.rating === 0}
+        >
+          Submit
+        </button>
       </div>
     </form>
   );

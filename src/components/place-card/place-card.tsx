@@ -3,11 +3,12 @@ import { MAX_OFFER_RATING, PlaceCardType } from '../../const';
 import { capitalize } from '../../utils';
 import { ImageSize } from '../../types/common';
 import { NavLink } from 'react-router-dom';
+import { AppRoute } from '../../const';
 
 type PlaceCardProps = {
   offer: Offer;
   type: PlaceCardType;
-  onHover?: () => void;
+  onHover?: (id?: string) => void;
 }
 
 const PlaceImageSize: Record<PlaceCardType, ImageSize> = {
@@ -43,45 +44,57 @@ function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
 
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
 
+  const handleMouseEnter = onHover ? () => {
+    onHover(offer.id);
+  } : undefined;
+
+  const handleMouseLeave = onHover ? () => {
+    onHover();
+  } : undefined;
+
   return (
-    <article className={articleClassName} onMouseEnter={onHover}>
-      {
-        offer.isPremium ? (
-          <div className="place-card__mark">
-            <span>Premium</span>
-          </div>
-        ) : null
-      }
-      <div className={imageClassName}>
-        <NavLink to={`/offer/${offer.id}`}>
+    <NavLink to={`${AppRoute.Offer.split(':')[0]}${offer.id}`}>
+      <article
+        className={articleClassName}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        {
+          offer.isPremium && (
+            <div className="place-card__mark">
+              <span>Premium</span>
+            </div>
+          )
+        }
+        <div className={imageClassName}>
           <img className="place-card__image" src={offer.previewImage} width={PlaceImageSize[type].Width} height={PlaceImageSize[type].Height} alt="Place image" />
-        </NavLink>
-      </div>
-      <div className={`place-card__info${infoClassName}`}>
-        <div className="place-card__price-wrapper">
-          <div className="place-card__price">
-            <b className="place-card__price-value">&euro;{offer.price}</b>
-            <span className="place-card__price-text">&#47;&nbsp;night</span>
-          </div>
-          <button className={`place-card__bookmark-button button${offer.isFavorite ? ' place-card__bookmark-button--active' : ''}`} type="button">
-            <svg className="place-card__bookmark-icon" width="18" height="19">
-              <use xlinkHref="#icon-bookmark"></use>
-            </svg>
-            <span className="visually-hidden">To bookmarks</span>
-          </button>
         </div>
-        <div className="place-card__rating rating">
-          <div className="place-card__stars rating__stars">
-            <span style={{width: `${offerPercentRating}%`}}></span>
-            <span className="visually-hidden">Rating</span>
+        <div className={`place-card__info${infoClassName}`}>
+          <div className="place-card__price-wrapper">
+            <div className="place-card__price">
+              <b className="place-card__price-value">&euro;{offer.price}</b>
+              <span className="place-card__price-text">&#47;&nbsp;night</span>
+            </div>
+            <button className={`place-card__bookmark-button button${offer.isFavorite ? ' place-card__bookmark-button--active' : ''}`} type="button">
+              <svg className="place-card__bookmark-icon" width="18" height="19">
+                <use xlinkHref="#icon-bookmark"></use>
+              </svg>
+              <span className="visually-hidden">To bookmarks</span>
+            </button>
           </div>
+          <div className="place-card__rating rating">
+            <div className="place-card__stars rating__stars">
+              <span style={{width: `${offerPercentRating}%`}}></span>
+              <span className="visually-hidden">Rating</span>
+            </div>
+          </div>
+          <h2 className="place-card__name">
+            {offer.title}
+          </h2>
+          <p className="place-card__type">{capitalize(offer.type)}</p>
         </div>
-        <h2 className="place-card__name">
-          <a href="#">{offer.title}</a>
-        </h2>
-        <p className="place-card__type">{capitalize(offer.type)}</p>
-      </div>
-    </article>
+      </article>
+    </NavLink>
   );
 }
 
