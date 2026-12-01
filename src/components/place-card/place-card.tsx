@@ -2,6 +2,7 @@ import { Offer } from '../../types/offer';
 import { MAX_OFFER_RATING, PlaceCardType } from '../../const';
 import { capitalize } from '../../utils';
 import { ImageSize } from '../../types/common';
+import { NavLink } from 'react-router-dom';
 
 type PlaceCardProps = {
   offer: Offer;
@@ -52,9 +53,9 @@ function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
         ) : null
       }
       <div className={imageClassName}>
-        <a href="#">
+        <NavLink to={`/offer/${offer.id}`}>
           <img className="place-card__image" src={offer.previewImage} width={PlaceImageSize[type].Width} height={PlaceImageSize[type].Height} alt="Place image" />
-        </a>
+        </NavLink>
       </div>
       <div className={`place-card__info${infoClassName}`}>
         <div className="place-card__price-wrapper">

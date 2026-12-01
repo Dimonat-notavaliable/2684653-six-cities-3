@@ -43,7 +43,7 @@ function App({placesFound, offers, comments}: AppProps): JSX.Element {
           />
           <Route
             path={AppRoute.Offer}
-            element={<OfferPage/>}
+            element={<OfferPage offers={offers} comments={comments}/>}
           />
           <Route
             path='*'

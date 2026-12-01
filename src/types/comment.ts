@@ -1,8 +1,4 @@
-type User = {
-  name: string;
-  avatarUrl: string;
-  isPro: boolean;
-}
+import { User } from './common';
 
 export type Comment = {
   id: string;
