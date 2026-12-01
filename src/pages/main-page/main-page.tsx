@@ -1,15 +1,13 @@
 import PlacesList from '../../components/places-list';
 import { Locations } from '../../const';
-import { Comment } from '../../types/comment';
 import { Offer } from '../../types/offer';
 
 type MainPageProps = {
   placesFound: number;
   offers: Offer[];
-  comments: Comment[];
 }
 
-function MainPage({placesFound, offers, comments} : MainPageProps): JSX.Element {
+function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
   return (
     <main className="page__main page__main--index">
       <h1 className="visually-hidden">Cities</h1>

@@ -1,17 +1,49 @@
 import { Offer } from '../../types/offer';
-import { MAX_OFFER_RATING } from '../../const';
-
+import { MAX_OFFER_RATING, PlaceCardType } from '../../const';
+import { capitalize } from '../../utils';
+import { ImageSize } from '../../types/common';
 
 type PlaceCardProps = {
   offer: Offer;
-  onHover: () => void;
+  type: PlaceCardType;
+  onHover?: () => void;
 }
 
-function PlaceCard({offer, onHover}: PlaceCardProps): JSX.Element {
+const PlaceImageSize: Record<PlaceCardType, ImageSize> = {
+  [PlaceCardType.Main]: {
+    Width: 260,
+    Height: 200
+  },
+  [PlaceCardType.Favorites] : {
+    Width: 150,
+    Height: 110
+  }
+};
+
+const getPlaceCardState = (cardType: PlaceCardType) => {
+  let articleClassName = '';
+  let imageClassName = '';
+  let infoClassName = '';
+
+  if (cardType === PlaceCardType.Main) {
+    articleClassName = 'cities__card place-card';
+    imageClassName = 'cities__image-wrapper place-card__image-wrapper';
+  } else if (cardType === PlaceCardType.Favorites) {
+    articleClassName = 'favorites__card place-card';
+    imageClassName = 'favorites__image-wrapper place-card__image-wrapper';
+    infoClassName = ' favorites__card-info';
+  }
+
+  return {articleClassName, imageClassName, infoClassName};
+};
+
+function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
+  const {articleClassName, imageClassName, infoClassName} = getPlaceCardState(type);
+
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
 
   return (
-    <article className="cities__card place-card" onMouseEnter={onHover}>
+    <article className={articleClassName} onMouseEnter={onHover}>
       {
         offer.isPremium ? (
           <div className="place-card__mark">
@@ -19,18 +51,18 @@ function PlaceCard({offer, onHover}: PlaceCardProps): JSX.Element {
           </div>
         ) : null
       }
-      <div className="cities__image-wrapper place-card__image-wrapper">
+      <div className={imageClassName}>
         <a href="#">
-          <img className="place-card__image" src={offer.previewImage} width="260" height="200" alt="Place image" />
+          <img className="place-card__image" src={offer.previewImage} width={PlaceImageSize[type].Width} height={PlaceImageSize[type].Height} alt="Place image" />
         </a>
       </div>
-      <div className="place-card__info">
+      <div className={`place-card__info${infoClassName}`}>
         <div className="place-card__price-wrapper">
           <div className="place-card__price">
             <b className="place-card__price-value">&euro;{offer.price}</b>
             <span className="place-card__price-text">&#47;&nbsp;night</span>
           </div>
-          <button className={`place-card__bookmark-button button${offer.isFavorite ? 'place-card__bookmark-button--active' : ''}`} type="button">
+          <button className={`place-card__bookmark-button button${offer.isFavorite ? ' place-card__bookmark-button--active' : ''}`} type="button">
             <svg className="place-card__bookmark-icon" width="18" height="19">
               <use xlinkHref="#icon-bookmark"></use>
             </svg>
@@ -44,9 +76,9 @@ function PlaceCard({offer, onHover}: PlaceCardProps): JSX.Element {
           </div>
         </div>
         <h2 className="place-card__name">
-          <a href="#">Beautiful &amp; luxurious apartment at great location</a>
+          <a href="#">{offer.title}</a>
         </h2>
-        <p className="place-card__type">Apartment</p>
+        <p className="place-card__type">{capitalize(offer.type)}</p>
       </div>
     </article>
   );

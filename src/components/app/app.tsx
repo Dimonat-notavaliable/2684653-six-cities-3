@@ -27,7 +27,7 @@ function App({placesFound, offers, comments}: AppProps): JSX.Element {
         >
           <Route
             index
-            element={<MainPage placesFound={placesFound} offers={offers} comments={comments} />}
+            element={<MainPage placesFound={placesFound} offers={offers} />}
           />
           <Route
             path={AppRoute.Login}
@@ -35,7 +35,11 @@ function App({placesFound, offers, comments}: AppProps): JSX.Element {
           />
           <Route
             path={AppRoute.Favorites}
-            element={<PrivateRoute authorizationStatus={AuthorizationStatus.NoAuth}><FavoritesPage/></PrivateRoute>}
+            element={
+              <PrivateRoute authorizationStatus={AuthorizationStatus.Auth}>
+                <FavoritesPage favorites={offers.filter(({isFavorite}) => isFavorite)}/>
+              </PrivateRoute>
+            }
           />
           <Route
             path={AppRoute.Offer}

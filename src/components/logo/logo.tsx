@@ -1,6 +1,7 @@
 import {NavLink} from 'react-router-dom';
+import { ImageSize } from '../../types/common';
 
-const LogoSize = {
+const LogoSize: Record<string, ImageSize> = {
   Header: {
     Width: 81,
     Height: 41
@@ -11,11 +12,9 @@ const LogoSize = {
   }
 };
 
-
 type LogoProps = {
   position: 'footer' | 'header';
 }
-
 
 function Logo({position}: LogoProps) {
   const logoSizes = position === 'footer' ? LogoSize.Footer : LogoSize.Header;
