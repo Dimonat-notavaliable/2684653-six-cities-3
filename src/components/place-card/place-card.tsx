@@ -1,39 +1,100 @@
-function PlaceCard(): JSX.Element {
+import { Offer } from '../../types/offer';
+import { MAX_OFFER_RATING, PlaceCardType } from '../../const';
+import { capitalize } from '../../utils';
+import { ImageSize } from '../../types/common';
+import { NavLink } from 'react-router-dom';
+import { AppRoute } from '../../const';
+
+type PlaceCardProps = {
+  offer: Offer;
+  type: PlaceCardType;
+  onHover?: (id?: string) => void;
+}
+
+const PlaceImageSize: Record<PlaceCardType, ImageSize> = {
+  [PlaceCardType.Main]: {
+    Width: 260,
+    Height: 200
+  },
+  [PlaceCardType.Favorites] : {
+    Width: 150,
+    Height: 110
+  }
+};
+
+const getPlaceCardState = (cardType: PlaceCardType) => {
+  let articleClassName = '';
+  let imageClassName = '';
+  let infoClassName = '';
+
+  if (cardType === PlaceCardType.Main) {
+    articleClassName = 'cities__card place-card';
+    imageClassName = 'cities__image-wrapper place-card__image-wrapper';
+  } else if (cardType === PlaceCardType.Favorites) {
+    articleClassName = 'favorites__card place-card';
+    imageClassName = 'favorites__image-wrapper place-card__image-wrapper';
+    infoClassName = ' favorites__card-info';
+  }
+
+  return {articleClassName, imageClassName, infoClassName};
+};
+
+function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
+  const {articleClassName, imageClassName, infoClassName} = getPlaceCardState(type);
+
+  const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
+
+  const handleMouseEnter = onHover ? () => {
+    onHover(offer.id);
+  } : undefined;
+
+  const handleMouseLeave = onHover ? () => {
+    onHover();
+  } : undefined;
+
   return (
-    <article className="cities__card place-card">
-      <div className="place-card__mark">
-        <span>Premium</span>
-      </div>
-      <div className="cities__image-wrapper place-card__image-wrapper">
-        <a href="#">
-          <img className="place-card__image" src="img/apartment-01.jpg" width="260" height="200" alt="Place image" />
-        </a>
-      </div>
-      <div className="place-card__info">
-        <div className="place-card__price-wrapper">
-          <div className="place-card__price">
-            <b className="place-card__price-value">&euro;120</b>
-            <span className="place-card__price-text">&#47;&nbsp;night</span>
-          </div>
-          <button className="place-card__bookmark-button button" type="button">
-            <svg className="place-card__bookmark-icon" width="18" height="19">
-              <use xlinkHref="#icon-bookmark"></use>
-            </svg>
-            <span className="visually-hidden">To bookmarks</span>
-          </button>
+    <NavLink to={`${AppRoute.Offer.split(':')[0]}${offer.id}`}>
+      <article
+        className={articleClassName}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        {
+          offer.isPremium && (
+            <div className="place-card__mark">
+              <span>Premium</span>
+            </div>
+          )
+        }
+        <div className={imageClassName}>
+          <img className="place-card__image" src={offer.previewImage} width={PlaceImageSize[type].Width} height={PlaceImageSize[type].Height} alt="Place image" />
         </div>
-        <div className="place-card__rating rating">
-          <div className="place-card__stars rating__stars">
-            <span style={{width: '80%'}}></span>
-            <span className="visually-hidden">Rating</span>
+        <div className={`place-card__info${infoClassName}`}>
+          <div className="place-card__price-wrapper">
+            <div className="place-card__price">
+              <b className="place-card__price-value">&euro;{offer.price}</b>
+              <span className="place-card__price-text">&#47;&nbsp;night</span>
+            </div>
+            <button className={`place-card__bookmark-button button${offer.isFavorite ? ' place-card__bookmark-button--active' : ''}`} type="button">
+              <svg className="place-card__bookmark-icon" width="18" height="19">
+                <use xlinkHref="#icon-bookmark"></use>
+              </svg>
+              <span className="visually-hidden">To bookmarks</span>
+            </button>
           </div>
+          <div className="place-card__rating rating">
+            <div className="place-card__stars rating__stars">
+              <span style={{width: `${offerPercentRating}%`}}></span>
+              <span className="visually-hidden">Rating</span>
+            </div>
+          </div>
+          <h2 className="place-card__name">
+            {offer.title}
+          </h2>
+          <p className="place-card__type">{capitalize(offer.type)}</p>
         </div>
-        <h2 className="place-card__name">
-          <a href="#">Beautiful &amp; luxurious apartment at great location</a>
-        </h2>
-        <p className="place-card__type">Apartment</p>
-      </div>
-    </article>
+      </article>
+    </NavLink>
   );
 }
 
