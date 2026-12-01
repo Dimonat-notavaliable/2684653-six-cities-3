@@ -1,3 +1,5 @@
+export const MAX_OFFER_RATING = 5;
+
 export const Setting = {
   PlacesFound: 300
 };

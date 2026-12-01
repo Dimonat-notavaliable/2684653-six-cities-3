@@ -1,11 +1,15 @@
 import PlaceCard from '../../components/place-card/place-card';
 import { Locations } from '../../const';
+import { Comment } from '../../types/comment';
+import { Offer } from '../../types/offer';
 
 type MainPageProps = {
   placesFound: number;
+  offers: Offer[];
+  comments: Comment[];
 }
 
-function MainPage({placesFound} : MainPageProps): JSX.Element {
+function MainPage({placesFound, offers, comments} : MainPageProps): JSX.Element {
   return (
     <main className="page__main page__main--index">
       <h1 className="visually-hidden">Cities</h1>
@@ -56,11 +60,11 @@ function MainPage({placesFound} : MainPageProps): JSX.Element {
               </ul>
             </form>
             <div className="cities__places-list places__list tabs__content">
-              <PlaceCard />
-              <PlaceCard />
-              <PlaceCard />
-              <PlaceCard />
-              <PlaceCard />
+              {
+                offers.map(
+                  (offer) => <PlaceCard key={offer.id} offer={offer} />
+                )
+              }
             </div>
           </section>
           <div className="cities__right-section">

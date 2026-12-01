@@ -8,13 +8,16 @@ import OfferPage from '../../pages/offer-page';
 import NotFoundPage from '../../pages/not-found-page';
 import PrivateRoute from '../private-route/private-route';
 import { AuthorizationStatus } from '../../const';
-
+import { Comment } from '../../types/comment';
+import { Offer } from '../../types/offer';
 
 type AppProps = {
   placesFound: number;
+  offers: Offer[];
+  comments: Comment[];
 }
 
-function App({placesFound}: AppProps): JSX.Element {
+function App({placesFound, offers, comments}: AppProps): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
@@ -24,7 +27,7 @@ function App({placesFound}: AppProps): JSX.Element {
         >
           <Route
             index
-            element={<MainPage placesFound={placesFound} />}
+            element={<MainPage placesFound={placesFound} offers={offers} comments={comments} />}
           />
           <Route
             path={AppRoute.Login}
