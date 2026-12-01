@@ -4,13 +4,14 @@ import { MAX_OFFER_RATING } from '../../const';
 
 type PlaceCardProps = {
   offer: Offer;
+  onHover: () => void;
 }
 
-function PlaceCard({offer}: PlaceCardProps): JSX.Element {
+function PlaceCard({offer, onHover}: PlaceCardProps): JSX.Element {
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
 
   return (
-    <article className="cities__card place-card">
+    <article className="cities__card place-card" onMouseEnter={onHover}>
       {
         offer.isPremium ? (
           <div className="place-card__mark">

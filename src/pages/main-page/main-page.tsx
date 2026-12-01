@@ -1,4 +1,4 @@
-import PlaceCard from '../../components/place-card/place-card';
+import PlacesList from '../../components/places-list';
 import { Locations } from '../../const';
 import { Comment } from '../../types/comment';
 import { Offer } from '../../types/offer';
@@ -59,13 +59,7 @@ function MainPage({placesFound, offers, comments} : MainPageProps): JSX.Element 
                 }
               </ul>
             </form>
-            <div className="cities__places-list places__list tabs__content">
-              {
-                offers.map(
-                  (offer) => <PlaceCard key={offer.id} offer={offer} />
-                )
-              }
-            </div>
+            <PlacesList offers={offers} />
           </section>
           <div className="cities__right-section">
             <section className="cities__map map"></section>
