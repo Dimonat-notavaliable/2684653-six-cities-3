@@ -2,6 +2,8 @@ import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
 import { Locations } from '../../const';
 import { Offer } from '../../types/offer';
+import { Nullable } from 'vitest';
+import { useState } from 'react';
 
 type MainPageProps = {
   placesFound: number;
@@ -9,6 +11,12 @@ type MainPageProps = {
 }
 
 function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
+  const [selectedOfferId, setSelectedOfferId] = useState<Nullable<string>>(null);
+
+  const handleListCardHover = (offerId?: string) => {
+    setSelectedOfferId(offerId || null);
+  };
+
   return (
     <main className="page__main page__main--index">
       <h1 className="visually-hidden">Cities</h1>
@@ -58,10 +66,10 @@ function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
                 }
               </ul>
             </form>
-            <PlacesList offers={offers} />
+            <PlacesList offers={offers} onListCardHover={handleListCardHover} />
           </section>
           <div className="cities__right-section">
-            <Map />
+            <Map city={offers[0].city} offers={offers} selectedOfferId={selectedOfferId} />
           </div>
         </div>
       </div>
