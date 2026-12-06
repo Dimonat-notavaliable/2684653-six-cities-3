@@ -1,18 +1,15 @@
-import { useState } from 'react';
 import { Offer } from '../../types/offer';
 import PlaceCard from '../place-card';
 import { PlaceCardType } from '../../const';
-import { Nullable } from 'vitest';
 
 type PlacesListProps = {
   offers: Offer[];
+  onListCardHover: (id?: string) => void;
 }
 
-export default function PlacesList({offers}: PlacesListProps): JSX.Element {
-  const [activeCard, setActiveCard] = useState<Nullable<string>>(null);
-
+export default function PlacesList({offers, onListCardHover}: PlacesListProps): JSX.Element {
   const handleCardHover = (offerId?: string) => {
-    setActiveCard(offerId || null);
+    onListCardHover(offerId);
   };
 
   return (
