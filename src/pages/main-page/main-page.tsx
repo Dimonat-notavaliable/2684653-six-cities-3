@@ -1,8 +1,7 @@
 import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
-import { Locations } from '../../const';
+import { Locations, PlacesListType } from '../../const';
 import { Offer } from '../../types/offer';
-import { Nullable } from 'vitest';
 import { useState } from 'react';
 
 type MainPageProps = {
@@ -11,10 +10,10 @@ type MainPageProps = {
 }
 
 function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
-  const [selectedOfferId, setSelectedOfferId] = useState<Nullable<string>>(null);
+  const [selectedOfferId, setSelectedOfferId] = useState<string | undefined>(undefined);
 
   const handleListCardHover = (offerId?: string) => {
-    setSelectedOfferId(offerId || null);
+    setSelectedOfferId(offerId);
   };
 
   return (
@@ -66,10 +65,19 @@ function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
                 }
               </ul>
             </form>
-            <PlacesList offers={offers} onListCardHover={handleListCardHover} />
+            <PlacesList
+              type={PlacesListType.Main}
+              offers={offers}
+              onListCardHover={handleListCardHover}
+            />
           </section>
           <div className="cities__right-section">
-            <Map city={offers[0].city} offers={offers} selectedOfferId={selectedOfferId} />
+            <Map
+              city={offers[0].city}
+              offers={offers}
+              selectedOfferId={selectedOfferId}
+              className="cities__map map"
+            />
           </div>
         </div>
       </div>

@@ -4,12 +4,12 @@ import useMap from '../../hooks/use-map';
 import { useEffect, useRef } from 'react';
 import { layerGroup, Marker, Icon } from 'leaflet';
 import {URL_MARKER_DEFAULT, URL_MARKER_CURRENT} from '../../const';
-import { Nullable } from 'vitest';
 
 type MapProps = {
   city: City;
   offers: Offer[];
-  selectedOfferId: Nullable<string>;
+  selectedOfferId?: string;
+  className?: string;
 };
 
 const defaultCustomIcon = new Icon({
@@ -24,7 +24,7 @@ const currentCustomIcon = new Icon({
   iconAnchor: [20, 40]
 });
 
-function Map({city, offers, selectedOfferId}: MapProps): JSX.Element {
+function Map({city, offers, selectedOfferId, className}: MapProps): JSX.Element {
   const mapRef = useRef(null);
   const map = useMap(mapRef, city);
 
@@ -53,7 +53,7 @@ function Map({city, offers, selectedOfferId}: MapProps): JSX.Element {
   }, [map, offers, selectedOfferId]);
 
   return (
-    <section className="cities__map map" ref={mapRef}></section>
+    <div className={className} ref={mapRef}></div>
   );
 }
 

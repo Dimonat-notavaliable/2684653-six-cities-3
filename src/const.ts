@@ -14,7 +14,13 @@ export enum AppRoute {
 
 export enum PlaceCardType {
   Main = 'main',
-  Favorites = 'favorites'
+  Favorites = 'favorites',
+  Offer = 'offer'
+}
+
+export enum PlacesListType {
+  Main = 'main',
+  Offer = 'offer'
 }
 
 export enum AuthorizationStatus {

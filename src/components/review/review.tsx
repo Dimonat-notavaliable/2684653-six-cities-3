@@ -1,11 +1,11 @@
 import { MAX_OFFER_RATING } from '../../const';
 import { Comment } from '../../types/comment';
 
-type PlaceReviewProps = {
+type ReviewProps = {
   review: Comment;
 }
 
-export default function PlaceReview({review}: PlaceReviewProps): JSX.Element {
+export default function Review({review}: ReviewProps): JSX.Element {
   const {date, user, comment, rating} = review;
 
   const reviewPercentRating = Math.round((rating / MAX_OFFER_RATING) * 100);

@@ -19,6 +19,10 @@ const PlaceImageSize: Record<PlaceCardType, ImageSize> = {
   [PlaceCardType.Favorites] : {
     Width: 150,
     Height: 110
+  },
+  [PlaceCardType.Offer]: {
+    Width: 260,
+    Height: 200
   }
 };
 
@@ -34,10 +38,14 @@ const getPlaceCardState = (cardType: PlaceCardType) => {
     articleClassName = 'favorites__card place-card';
     imageClassName = 'favorites__image-wrapper place-card__image-wrapper';
     infoClassName = ' favorites__card-info';
+  } else if (cardType === PlaceCardType.Offer) {
+    articleClassName = 'near-places__card place-card';
+    imageClassName = 'near-places__image-wrapper place-card__image-wrapper';
   }
 
   return {articleClassName, imageClassName, infoClassName};
 };
+
 
 function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
   const {articleClassName, imageClassName, infoClassName} = getPlaceCardState(type);
@@ -79,7 +87,7 @@ function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
               <svg className="place-card__bookmark-icon" width="18" height="19">
                 <use xlinkHref="#icon-bookmark"></use>
               </svg>
-              <span className="visually-hidden">To bookmarks</span>
+              <span className="visually-hidden">{offer.isFavorite ? 'In bookmarks' : 'To bookmarks'}</span>
             </button>
           </div>
           <div className="place-card__rating rating">
