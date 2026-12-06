@@ -4,12 +4,11 @@ import useMap from '../../hooks/use-map';
 import { useEffect, useRef } from 'react';
 import { layerGroup, Marker, Icon } from 'leaflet';
 import {URL_MARKER_DEFAULT, URL_MARKER_CURRENT} from '../../const';
-import { Nullable } from 'vitest';
 
 type MapProps = {
   city: City;
   offers: Offer[];
-  selectedOfferId: Nullable<string>;
+  selectedOfferId?: string;
 };
 
 const defaultCustomIcon = new Icon({

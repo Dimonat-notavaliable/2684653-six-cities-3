@@ -2,7 +2,6 @@ import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
 import { Locations } from '../../const';
 import { Offer } from '../../types/offer';
-import { Nullable } from 'vitest';
 import { useState } from 'react';
 
 type MainPageProps = {
@@ -11,10 +10,10 @@ type MainPageProps = {
 }
 
 function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
-  const [selectedOfferId, setSelectedOfferId] = useState<Nullable<string>>(null);
+  const [selectedOfferId, setSelectedOfferId] = useState<string | undefined>(undefined);
 
   const handleListCardHover = (offerId?: string) => {
-    setSelectedOfferId(offerId || null);
+    setSelectedOfferId(offerId);
   };
 
   return (
