@@ -9,6 +9,7 @@ type MapProps = {
   city: City;
   offers: Offer[];
   selectedOfferId?: string;
+  className?: string;
 };
 
 const defaultCustomIcon = new Icon({
@@ -23,7 +24,7 @@ const currentCustomIcon = new Icon({
   iconAnchor: [20, 40]
 });
 
-function Map({city, offers, selectedOfferId}: MapProps): JSX.Element {
+function Map({city, offers, selectedOfferId, className}: MapProps): JSX.Element {
   const mapRef = useRef(null);
   const map = useMap(mapRef, city);
 
@@ -52,7 +53,7 @@ function Map({city, offers, selectedOfferId}: MapProps): JSX.Element {
   }, [map, offers, selectedOfferId]);
 
   return (
-    <section className="cities__map map" ref={mapRef}></section>
+    <div className={className} ref={mapRef}></div>
   );
 }
 

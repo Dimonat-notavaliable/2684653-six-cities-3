@@ -68,7 +68,12 @@ function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
             <PlacesList offers={offers} onListCardHover={handleListCardHover} />
           </section>
           <div className="cities__right-section">
-            <Map city={offers[0].city} offers={offers} selectedOfferId={selectedOfferId} />
+            <Map
+              city={offers[0].city}
+              offers={offers}
+              selectedOfferId={selectedOfferId}
+              className="cities__map map"
+            />
           </div>
         </div>
       </div>

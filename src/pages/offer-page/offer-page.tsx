@@ -1,5 +1,6 @@
 import PlaceCard from '../../components/place-card';
 import OfferCard from '../../components/offer-card';
+import Map from '../../components/map';
 import { Offer } from '../../types/offer';
 import { Comment } from '../../types/comment';
 import { PlaceCardType } from '../../const';
@@ -35,7 +36,11 @@ function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
           </div>
         </div>
         <OfferCard offer={offer} comments={comments} />
-        <section className="offer__map map"></section>
+        <Map
+          city={offer.city}
+          offers={similarOffers}
+          className="offer__map map"
+        />
       </section>
       <div className="container">
         <section className="near-places places">
