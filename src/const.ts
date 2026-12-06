@@ -18,6 +18,11 @@ export enum PlaceCardType {
   Offer = 'offer'
 }
 
+export enum PlacesListType {
+  Main = 'main',
+  Offer = 'offer'
+}
+
 export enum AuthorizationStatus {
   Auth = 'AUTH',
   NoAuth = 'NO_AUTH',

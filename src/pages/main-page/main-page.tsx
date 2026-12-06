@@ -1,6 +1,6 @@
 import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
-import { Locations } from '../../const';
+import { Locations, PlacesListType } from '../../const';
 import { Offer } from '../../types/offer';
 import { useState } from 'react';
 
@@ -65,7 +65,11 @@ function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
                 }
               </ul>
             </form>
-            <PlacesList offers={offers} onListCardHover={handleListCardHover} />
+            <PlacesList
+              type={PlacesListType.Main}
+              offers={offers}
+              onListCardHover={handleListCardHover}
+            />
           </section>
           <div className="cities__right-section">
             <Map

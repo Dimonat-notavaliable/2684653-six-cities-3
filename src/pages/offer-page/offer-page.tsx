@@ -1,9 +1,9 @@
-import PlaceCard from '../../components/place-card';
 import OfferCard from '../../components/offer-card';
+import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
 import { Offer } from '../../types/offer';
 import { Comment } from '../../types/comment';
-import { PlaceCardType } from '../../const';
+import { PlacesListType } from '../../const';
 import { Navigate, useParams } from 'react-router-dom';
 
 type OfferPageProps = {
@@ -45,17 +45,10 @@ function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
       <div className="container">
         <section className="near-places places">
           <h2 className="near-places__title">Other places in the neighbourhood</h2>
-          <div className="near-places__list places__list">
-            {
-              similarOffers.map((value) => (
-                <PlaceCard
-                  key={value.id}
-                  offer={value}
-                  type={PlaceCardType.Offer}
-                />
-              ))
-            }
-          </div>
+          <PlacesList
+            type={PlacesListType.Offer}
+            offers={similarOffers}
+          />
         </section>
       </div>
     </main>

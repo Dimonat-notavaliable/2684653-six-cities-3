@@ -1,26 +1,47 @@
 import { Offer } from '../../types/offer';
 import PlaceCard from '../place-card';
-import { PlaceCardType } from '../../const';
+import { PlaceCardType, PlacesListType } from '../../const';
 
 type PlacesListProps = {
   offers: Offer[];
-  onListCardHover: (id?: string) => void;
+  type: PlacesListType;
+  onListCardHover?: (id?: string) => void;
 }
 
-export default function PlacesList({offers, onListCardHover}: PlacesListProps): JSX.Element {
-  const handleCardHover = (offerId?: string) => {
-    onListCardHover(offerId);
-  };
+const getPlacesListState = (listType: PlacesListType) => {
+  let listClassName = '';
+  let cardType = PlaceCardType.Main;
+
+  if (listType === PlacesListType.Main) {
+    listClassName = 'cities__places-list places__list tabs__content';
+  } else if (listType === PlacesListType.Offer) {
+    listClassName = 'near-places__list places__list';
+    cardType = PlaceCardType.Offer;
+  }
+
+  return {listClassName, cardType};
+};
+
+export default function PlacesList({offers, type, onListCardHover}: PlacesListProps): JSX.Element {
+  const {listClassName, cardType} = getPlacesListState(type);
+
+  let handleCardHover: ((id?: string) => void) | undefined = undefined;
+
+  if (onListCardHover) {
+    handleCardHover = (offerId?: string) => {
+      onListCardHover(offerId);
+    };
+  }
 
   return (
-    <div className="cities__places-list places__list tabs__content">
+    <div className={listClassName}>
       {
         offers.map(
           (offer) => (
             <PlaceCard
               key={offer.id}
               offer={offer}
-              type={PlaceCardType.Main}
+              type={cardType}
               onHover={handleCardHover}
             />
           )
