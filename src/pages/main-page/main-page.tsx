@@ -1,4 +1,5 @@
 import PlacesList from '../../components/places-list';
+import Map from '../../components/map';
 import { Locations } from '../../const';
 import { Offer } from '../../types/offer';
 
@@ -60,7 +61,7 @@ function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
             <PlacesList offers={offers} />
           </section>
           <div className="cities__right-section">
-            <section className="cities__map map"></section>
+            <Map />
           </div>
         </div>
       </div>
