@@ -1,9 +1,10 @@
-import PlaceReview from '../../components/place-review';
-import ReviewForm from '../../components/reviews-form';
+import PlaceCard from '../../components/place-card';
+import ReviewForm from '../../components/review-form';
+import ReviewsList from '../../components/reviews-list';
 import { Offer } from '../../types/offer';
 import { Comment } from '../../types/comment';
 import { capitalize } from '../../utils';
-import { MAX_OFFER_RATING } from '../../const';
+import { MAX_OFFER_RATING, PlaceCardType } from '../../const';
 import { Navigate, useParams } from 'react-router-dom';
 
 type OfferPageProps = {
@@ -14,6 +15,8 @@ type OfferPageProps = {
 function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
   const {id: offerId} = useParams();
   const offer = offers.find((value) => value.id === offerId);
+
+  const similarOffers = offers.filter((value) => value.id !== offerId);
 
   if (offer === undefined) {
     return <Navigate to='/'></Navigate>;
@@ -38,11 +41,11 @@ function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
         <div className="offer__container container">
           <div className="offer__wrapper">
             {
-              offer.isPremium ? (
+              offer.isPremium && (
                 <div className="offer__mark">
                   <span>Premium</span>
                 </div>
-              ) : null
+              )
             }
             <div className="offer__name-wrapper">
               <h1 className="offer__name">
@@ -97,11 +100,11 @@ function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
                 </div>
                 <span className="offer__user-name">{offer.host.name}</span>
                 {
-                  offer.host.isPro ? (
+                  offer.host.isPro && (
                     <span className="offer__user-status">
                       Pro
                     </span>
-                  ) : null
+                  )
                 }
               </div>
               <div className="offer__description">
@@ -110,13 +113,7 @@ function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
             </div>
             <section className="offer__reviews reviews">
               <h2 className="reviews__title">Reviews &middot; <span className="reviews__amount">{comments.length}</span></h2>
-              <ul className="reviews__list">
-                {
-                  comments.map(
-                    (comment) => <PlaceReview key={comment.id} review={comment} />
-                  )
-                }
-              </ul>
+              <ReviewsList comments={comments} />
               <ReviewForm />
             </section>
           </div>
@@ -127,104 +124,15 @@ function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
         <section className="near-places places">
           <h2 className="near-places__title">Other places in the neighbourhood</h2>
           <div className="near-places__list places__list">
-            <article className="near-places__card place-card">
-              <div className="near-places__image-wrapper place-card__image-wrapper">
-                <a href="#">
-                  <img className="place-card__image" src="img/room.jpg" width="260" height="200" alt="Place image" />
-                </a>
-              </div>
-              <div className="place-card__info">
-                <div className="place-card__price-wrapper">
-                  <div className="place-card__price">
-                    <b className="place-card__price-value">&euro;80</b>
-                    <span className="place-card__price-text">&#47;&nbsp;night</span>
-                  </div>
-                  <button className="place-card__bookmark-button place-card__bookmark-button--active button" type="button">
-                    <svg className="place-card__bookmark-icon" width="18" height="19">
-                      <use xlinkHref="#icon-bookmark"></use>
-                    </svg>
-                    <span className="visually-hidden">In bookmarks</span>
-                  </button>
-                </div>
-                <div className="place-card__rating rating">
-                  <div className="place-card__stars rating__stars">
-                    <span style={{width: '80%'}}></span>
-                    <span className="visually-hidden">Rating</span>
-                  </div>
-                </div>
-                <h2 className="place-card__name">
-                  <a href="#">Wood and stone place</a>
-                </h2>
-                <p className="place-card__type">Room</p>
-              </div>
-            </article>
-
-            <article className="near-places__card place-card">
-              <div className="near-places__image-wrapper place-card__image-wrapper">
-                <a href="#">
-                  <img className="place-card__image" src="img/apartment-02.jpg" width="260" height="200" alt="Place image" />
-                </a>
-              </div>
-              <div className="place-card__info">
-                <div className="place-card__price-wrapper">
-                  <div className="place-card__price">
-                    <b className="place-card__price-value">&euro;132</b>
-                    <span className="place-card__price-text">&#47;&nbsp;night</span>
-                  </div>
-                  <button className="place-card__bookmark-button button" type="button">
-                    <svg className="place-card__bookmark-icon" width="18" height="19">
-                      <use xlinkHref="#icon-bookmark"></use>
-                    </svg>
-                    <span className="visually-hidden">To bookmarks</span>
-                  </button>
-                </div>
-                <div className="place-card__rating rating">
-                  <div className="place-card__stars rating__stars">
-                    <span style={{width: '80%'}}></span>
-                    <span className="visually-hidden">Rating</span>
-                  </div>
-                </div>
-                <h2 className="place-card__name">
-                  <a href="#">Canal View Prinsengracht</a>
-                </h2>
-                <p className="place-card__type">Apartment</p>
-              </div>
-            </article>
-
-            <article className="near-places__card place-card">
-              <div className="place-card__mark">
-                <span>Premium</span>
-              </div>
-              <div className="near-places__image-wrapper place-card__image-wrapper">
-                <a href="#">
-                  <img className="place-card__image" src="img/apartment-03.jpg" width="260" height="200" alt="Place image" />
-                </a>
-              </div>
-              <div className="place-card__info">
-                <div className="place-card__price-wrapper">
-                  <div className="place-card__price">
-                    <b className="place-card__price-value">&euro;180</b>
-                    <span className="place-card__price-text">&#47;&nbsp;night</span>
-                  </div>
-                  <button className="place-card__bookmark-button button" type="button">
-                    <svg className="place-card__bookmark-icon" width="18" height="19">
-                      <use xlinkHref="#icon-bookmark"></use>
-                    </svg>
-                    <span className="visually-hidden">To bookmarks</span>
-                  </button>
-                </div>
-                <div className="place-card__rating rating">
-                  <div className="place-card__stars rating__stars">
-                    <span style={{width: '100%'}}></span>
-                    <span className="visually-hidden">Rating</span>
-                  </div>
-                </div>
-                <h2 className="place-card__name">
-                  <a href="#">Nice, cozy, warm big bed apartment</a>
-                </h2>
-                <p className="place-card__type">Apartment</p>
-              </div>
-            </article>
+            {
+              similarOffers.map((value) => (
+                <PlaceCard
+                  key={value.id}
+                  offer={value}
+                  type={PlaceCardType.Offer}
+                />
+              ))
+            }
           </div>
         </section>
       </div>
