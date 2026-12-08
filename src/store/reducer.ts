@@ -4,12 +4,10 @@ import { changeCity, loadOffers } from './action';
 import { offers } from '../mocks/offers';
 import { Offer, City } from '../types/offer';
 
-type stateType = {
+const initialState: {
   city: City;
   offers: Offer[];
-}
-
-const initialState: stateType = {
+} = {
   city: cities[0],
   offers: []
 };
