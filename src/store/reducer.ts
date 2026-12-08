@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { cities } from '../mocks/cities';
+import { Cities } from '../const';
 import { changeCity, loadOffers } from './action';
 import { offers } from '../mocks/offers';
 import { Offer, City } from '../types/offer';
@@ -8,7 +8,7 @@ const initialState: {
   city: City;
   offers: Offer[];
 } = {
-  city: cities[0],
+  city: Cities[0],
   offers: []
 };
 

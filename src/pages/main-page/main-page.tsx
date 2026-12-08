@@ -1,6 +1,6 @@
 import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
-import { Locations, PlacesListType } from '../../const';
+import { Cities, PlacesListType } from '../../const';
 import { Offer } from '../../types/offer';
 import { useState } from 'react';
 
@@ -23,10 +23,10 @@ function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
         <section className="locations container">
           <ul className="locations__list tabs__list">
             {
-              Locations.map((location: string) => (
-                <li className="locations__item" key={location}>
+              Cities.map(({name}) => (
+                <li className="locations__item" key={name}>
                   <a className="locations__item-link tabs__item" href="#">
-                    <span>{location}</span>
+                    <span>{name}</span>
                   </a>
                 </li>
               ))
