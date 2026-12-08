@@ -12,12 +12,11 @@ import { Comment } from '../../types/comment';
 import { Offer } from '../../types/offer';
 
 type AppProps = {
-  placesFound: number;
   offers: Offer[];
   comments: Comment[];
 }
 
-function App({placesFound, offers, comments}: AppProps): JSX.Element {
+function App({offers, comments}: AppProps): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
@@ -27,7 +26,7 @@ function App({placesFound, offers, comments}: AppProps): JSX.Element {
         >
           <Route
             index
-            element={<MainPage placesFound={placesFound} offers={offers} />}
+            element={<MainPage />}
           />
           <Route
             path={AppRoute.Login}

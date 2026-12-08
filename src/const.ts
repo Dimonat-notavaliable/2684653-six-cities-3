@@ -3,10 +3,6 @@ import { City } from './types/offer';
 export const MAX_OFFER_RATING: number = 5;
 export const DEFAULT_MAP_ZOOM: number = 12;
 
-export const Setting = {
-  PlacesFound: 300
-};
-
 export enum AppRoute {
   Root = '/',
   Login = '/login',

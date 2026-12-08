@@ -8,7 +8,7 @@ export const offers: Offer[] = [
     type: 'apartment',
     price: 117,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/11.jpg',
-    city: Cities[0],
+    city: Cities[3],
     location: {
       latitude: 52.3909553943508,
       longitude: 4.85309666406198,
@@ -34,7 +34,7 @@ export const offers: Offer[] = [
     type: 'house',
     price: 374,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/14.jpg',
-    city: Cities[0],
+    city: Cities[3],
     location: {
       latitude: 52.3609553943508,
       longitude: 4.85309666406198,
@@ -60,7 +60,7 @@ export const offers: Offer[] = [
     type: 'hotel',
     price: 258,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/3.jpg',
-    city: Cities[0],
+    city: Cities[3],
     location: {
       latitude: 52.3909553943508,
       longitude: 4.929309666406198,
@@ -86,7 +86,7 @@ export const offers: Offer[] = [
     type: 'room',
     price: 203,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/9.jpg',
-    city: Cities[0],
+    city: Cities[3],
     location: {
       latitude: 52.3809553943508,
       longitude: 4.939309666406198,
@@ -105,5 +105,57 @@ export const offers: Offer[] = [
     },
     images: ['https://url-to-image/image.png'],
     maxAdults: 4
-  }
+  },
+  {
+    id: 'dc77a629-8900-4587-9be6-55b7b1004381',
+    title: 'Nice, cozy, warm Paris bed apartment',
+    type: 'apartment',
+    price: 117,
+    previewImage: 'https://15.design.htmlacademy.pro/static/hotel/11.jpg',
+    city: Cities[0],
+    location: {
+      latitude: 48.8567,
+      longitude: 2.3522,
+      zoom: 16
+    },
+    isFavorite: false,
+    isPremium: false,
+    rating: 2.8,
+    description: 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    bedrooms: 3,
+    goods: ['Heating'],
+    host: {
+      name: 'Oliver Conner',
+      avatarUrl: 'https://url-to-image/image.png',
+      isPro: false
+    },
+    images: ['https://url-to-image/image.png'],
+    maxAdults: 4
+  },
+  {
+    id: 'dc77a629-8900-4587-9be6-55b7b1004382',
+    title: 'Nice, cozy, warm Cologne bed apartment',
+    type: 'apartment',
+    price: 117,
+    previewImage: 'https://15.design.htmlacademy.pro/static/hotel/11.jpg',
+    city: Cities[1],
+    location: {
+      latitude: 50.935173,
+      longitude: 6.953101,
+      zoom: 16
+    },
+    isFavorite: false,
+    isPremium: false,
+    rating: 2.8,
+    description: 'A quiet cozy and picturesque that hides behind a a river by the unique lightness of Amsterdam.',
+    bedrooms: 3,
+    goods: ['Heating'],
+    host: {
+      name: 'Oliver Conner',
+      avatarUrl: 'https://url-to-image/image.png',
+      isPro: false
+    },
+    images: ['https://url-to-image/image.png'],
+    maxAdults: 4
+  },
 ];
