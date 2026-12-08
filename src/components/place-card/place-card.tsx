@@ -1,6 +1,6 @@
 import { Offer } from '../../types/offer';
 import { MAX_OFFER_RATING, PlaceCardType } from '../../const';
-import { capitalize } from '../../utils';
+import { capitalize } from '../../utils/utils';
 import { ImageSize } from '../../types/common';
 import { NavLink } from 'react-router-dom';
 import { AppRoute } from '../../const';
