@@ -2,7 +2,7 @@ import ReviewForm from '../review-form';
 import ReviewsList from '../reviews-list';
 import { Offer } from '../../types/offer';
 import { Comment } from '../../types/comment';
-import { capitalize } from '../../utils';
+import { capitalize } from '../../utils/utils';
 import { MAX_OFFER_RATING } from '../../const';
 
 type OfferProps = {

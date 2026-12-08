@@ -30,6 +30,12 @@ function Map({city, offers, selectedOfferId, className}: MapProps): JSX.Element 
 
   useEffect(() => {
     if (map) {
+      map.setView([city.location.latitude, city.location.longitude], city.location.zoom);
+    }
+  }, [city, map]);
+
+  useEffect(() => {
+    if (map) {
       const markerLayer = layerGroup().addTo(map);
       offers.forEach((offer) => {
         const marker = new Marker({
@@ -43,7 +49,7 @@ function Map({city, offers, selectedOfferId, className}: MapProps): JSX.Element 
               ? currentCustomIcon
               : defaultCustomIcon
           )
-          .addTo(map);
+          .addTo(markerLayer);
       });
 
       return () => {

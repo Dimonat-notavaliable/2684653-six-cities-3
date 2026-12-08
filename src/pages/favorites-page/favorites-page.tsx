@@ -1,19 +1,19 @@
-import { Locations } from '../../const';
+import { Cities } from '../../const';
 import CityFavorites from '../../components/city-favorites';
-import { Offer } from '../../types/offer';
+import { City, Offer } from '../../types/offer';
 
 type FavoritesPageProps = {
   favorites: Offer[];
 }
 
-const getLocationFavorites = (location: string, favorites: Offer[]) => favorites.filter((offer) => offer.city.name === location);
+const getCityFavorites = (city: City, favorites: Offer[]) => favorites.filter((offer) => offer.city.name === city.name);
 
 function FavoritesPage({favorites}: FavoritesPageProps): JSX.Element {
   const favoriteGroups = (
-    Locations
+    Cities
       .map((city) => ({
         city,
-        offers: getLocationFavorites(city, favorites)
+        offers: getCityFavorites(city, favorites)
       }))
       .filter(({ offers }) => offers.length > 0)
   );
@@ -27,8 +27,8 @@ function FavoritesPage({favorites}: FavoritesPageProps): JSX.Element {
             {
               favoriteGroups.map(({city, offers}) => (
                 <CityFavorites
-                  key={city}
-                  city={city}
+                  key={city.name}
+                  city={city.name}
                   offers={offers}
                 />
               ))
