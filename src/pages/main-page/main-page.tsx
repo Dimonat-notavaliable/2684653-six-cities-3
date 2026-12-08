@@ -48,7 +48,7 @@ function MainPage(): JSX.Element {
         <div className="cities__places-container container">
           <section className="cities__places places">
             <h2 className="visually-hidden">Places</h2>
-            <b className="places__found">{cityOffers.length} places to stay in {selectedCity.name}</b>
+            <b className="places__found">{cityOffers.length} place{cityOffers.length > 1 && 's'} to stay in {selectedCity.name}</b>
             <PlacesSortForm
               selectedOption={selectedSortOption}
               handleSortOptionClick={handleSortOptionClick}
