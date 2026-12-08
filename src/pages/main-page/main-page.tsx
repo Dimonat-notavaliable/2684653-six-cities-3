@@ -1,4 +1,5 @@
 import PlacesList from '../../components/places-list';
+import CitiesList from '../../components/cities-list';
 import Map from '../../components/map';
 import { Cities, PlacesListType } from '../../const';
 import { Offer } from '../../types/offer';
@@ -21,17 +22,7 @@ function MainPage({placesFound, offers} : MainPageProps): JSX.Element {
       <h1 className="visually-hidden">Cities</h1>
       <div className="tabs">
         <section className="locations container">
-          <ul className="locations__list tabs__list">
-            {
-              Cities.map(({name}) => (
-                <li className="locations__item" key={name}>
-                  <a className="locations__item-link tabs__item" href="#">
-                    <span>{name}</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+          <CitiesList cities={Cities} />
         </section>
       </div>
       <div className="cities">
