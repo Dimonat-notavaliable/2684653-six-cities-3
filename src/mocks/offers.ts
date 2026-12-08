@@ -1,4 +1,5 @@
 import { Offer } from '../types/offer';
+import { cities } from './cities';
 
 export const offers: Offer[] = [
   {
@@ -7,14 +8,7 @@ export const offers: Offer[] = [
     type: 'apartment',
     price: 117,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/11.jpg',
-    city: {
-      name: 'Amsterdam',
-      location: {
-        latitude: 52.37278,
-        longitude: 4.89361,
-        zoom: 13
-      }
-    },
+    city: cities[0],
     location: {
       latitude: 52.3909553943508,
       longitude: 4.85309666406198,
@@ -40,14 +34,7 @@ export const offers: Offer[] = [
     type: 'house',
     price: 374,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/14.jpg',
-    city: {
-      name: 'Amsterdam',
-      location: {
-        latitude: 52.37278,
-        longitude: 4.89361,
-        zoom: 13
-      }
-    },
+    city: cities[0],
     location: {
       latitude: 52.3609553943508,
       longitude: 4.85309666406198,
@@ -73,14 +60,7 @@ export const offers: Offer[] = [
     type: 'hotel',
     price: 258,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/3.jpg',
-    city: {
-      name: 'Amsterdam',
-      location: {
-        latitude: 52.37278,
-        longitude: 4.89361,
-        zoom: 13
-      }
-    },
+    city: cities[0],
     location: {
       latitude: 52.3909553943508,
       longitude: 4.929309666406198,
@@ -106,14 +86,7 @@ export const offers: Offer[] = [
     type: 'room',
     price: 203,
     previewImage: 'https://15.design.htmlacademy.pro/static/hotel/9.jpg',
-    city: {
-      name: 'Amsterdam',
-      location: {
-        latitude: 52.37278,
-        longitude: 4.89361,
-        zoom: 13
-      }
-    },
+    city: cities[0],
     location: {
       latitude: 52.3809553943508,
       longitude: 4.939309666406198,
