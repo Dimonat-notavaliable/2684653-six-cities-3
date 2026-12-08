@@ -1,5 +1,4 @@
 import { City, Offer } from '../types/offer';
-import { offers } from '../mocks/offers';
 import { SortType } from '../const';
 
 const getPriceComparator = (reverse: boolean = false) => {
@@ -11,7 +10,7 @@ const getPriceComparator = (reverse: boolean = false) => {
 
 const compareOfferRating = (offerA: Offer, offerB: Offer) => offerB.rating - offerA.rating;
 
-export const getCityOffers = (city: City): Offer[] => offers.filter((offer) => offer.city.name === city.name);
+export const getCityOffers = (city: City, offers: Offer[]): Offer[] => offers.filter((offer) => offer.city.name === city.name);
 
 export const offerSort = {
   [SortType.Default]: null,

@@ -4,12 +4,14 @@ import { changeCity, loadOffers } from './action';
 import { offers } from '../mocks/offers';
 import { Offer, City } from '../types/offer';
 
-const initialState: {
+type OffersState = {
   city: City;
   offers: Offer[];
-} = {
+};
+
+const initialState: OffersState = {
   city: Cities[0],
-  offers: []
+  offers: offers
 };
 
 const reducer = createReducer(initialState, (builder) => {
