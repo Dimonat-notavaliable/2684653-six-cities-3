@@ -9,14 +9,12 @@ import NotFoundPage from '../../pages/not-found-page';
 import PrivateRoute from '../private-route/private-route';
 import { AuthorizationStatus } from '../../const';
 import { Comment } from '../../types/comment';
-import { Offer } from '../../types/offer';
 
 type AppProps = {
-  offers: Offer[];
   comments: Comment[];
 }
 
-function App({offers, comments}: AppProps): JSX.Element {
+function App({comments}: AppProps): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
@@ -36,13 +34,13 @@ function App({offers, comments}: AppProps): JSX.Element {
             path={AppRoute.Favorites}
             element={
               <PrivateRoute authorizationStatus={AuthorizationStatus.Auth}>
-                <FavoritesPage favorites={offers.filter(({isFavorite}) => isFavorite)}/>
+                <FavoritesPage />
               </PrivateRoute>
             }
           />
           <Route
             path={AppRoute.Offer}
-            element={<OfferPage offers={offers} comments={comments}/>}
+            element={<OfferPage comments={comments}/>}
           />
           <Route
             path='*'

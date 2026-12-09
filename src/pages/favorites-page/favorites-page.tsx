@@ -1,14 +1,14 @@
 import { Cities } from '../../const';
 import CityFavorites from '../../components/city-favorites';
 import { City, Offer } from '../../types/offer';
-
-type FavoritesPageProps = {
-  favorites: Offer[];
-}
+import { useAppSelector } from '../../hooks';
+import { selectOffers } from '../../store/selectors/offer';
 
 const getCityFavorites = (city: City, favorites: Offer[]) => favorites.filter((offer) => offer.city.name === city.name);
 
-function FavoritesPage({favorites}: FavoritesPageProps): JSX.Element {
+function FavoritesPage(): JSX.Element {
+  const favorites = useAppSelector(selectOffers).filter(({isFavorite}) => isFavorite);
+
   const favoriteGroups = (
     Cities
       .map((city) => ({

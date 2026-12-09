@@ -1,18 +1,20 @@
 import OfferCard from '../../components/offer-card';
 import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
-import { Offer } from '../../types/offer';
 import { Comment } from '../../types/comment';
 import { PlacesListType } from '../../const';
 import { Navigate, useParams } from 'react-router-dom';
+import { useAppSelector } from '../../hooks';
+import { selectOffers } from '../../store/selectors/offer';
 
 type OfferPageProps = {
-  offers: Offer[];
   comments: Comment[];
 };
 
-function OfferPage({offers, comments}: OfferPageProps): JSX.Element {
+function OfferPage({comments}: OfferPageProps): JSX.Element {
   const {id: offerId} = useParams();
+
+  const offers = useAppSelector(selectOffers);
   const offer = offers.find((value) => value.id === offerId);
 
   const similarOffers = offers.filter((value) => value.id !== offerId);

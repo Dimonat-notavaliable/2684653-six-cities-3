@@ -2,18 +2,25 @@ import PlacesList from '../../components/places-list';
 import CitiesList from '../../components/cities-list';
 import Map from '../../components/map';
 import PlacesSortForm from '../../components/places-sort-form';
-import { Cities, PlacesListType } from '../../const';
+import { Cities, PlacesListType, SortType } from '../../const';
 import { City } from '../../types/offer';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { changeCity } from '../../store/action';
-import { getCityOffers } from '../../utils/offer';
+import { getCityOffers, offerSort } from '../../utils/offer';
+import { selectCity, selectOffers } from '../../store/selectors/offer';
 
 function MainPage(): JSX.Element {
   const [selectedOfferId, setSelectedOfferId] = useState<string | undefined>(undefined);
+  const [selectedSortOption, setSelectedSortOption] = useState<SortType>(SortType.Default);
 
-  const selectedCity = useAppSelector((state) => state.city);
-  const cityOffers = getCityOffers(selectedCity);
+  const offers = useAppSelector(selectOffers);
+  const selectedCity = useAppSelector(selectCity);
+  const cityOffers = getCityOffers(selectedCity, offers);
+
+  if (offerSort[selectedSortOption]) {
+    cityOffers.sort(offerSort[selectedSortOption]);
+  }
 
   const dispatch = useAppDispatch();
 
@@ -23,6 +30,10 @@ function MainPage(): JSX.Element {
 
   const handleCityClick = (city: City) => {
     dispatch(changeCity(city));
+  };
+
+  const handleSortOptionClick = (sortOption: SortType) => {
+    setSelectedSortOption(sortOption);
   };
 
   return (
@@ -37,8 +48,11 @@ function MainPage(): JSX.Element {
         <div className="cities__places-container container">
           <section className="cities__places places">
             <h2 className="visually-hidden">Places</h2>
-            <b className="places__found">{cityOffers.length} places to stay in {selectedCity.name}</b>
-            <PlacesSortForm />
+            <b className="places__found">{cityOffers.length} place{cityOffers.length > 1 && 's'} to stay in {selectedCity.name}</b>
+            <PlacesSortForm
+              selectedOption={selectedSortOption}
+              handleSortOptionClick={handleSortOptionClick}
+            />
             <PlacesList
               type={PlacesListType.Main}
               offers={cityOffers}
