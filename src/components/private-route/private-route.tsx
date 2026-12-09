@@ -1,17 +1,18 @@
 import { Navigate } from 'react-router-dom';
 import { AuthorizationStatus, AppRoute } from '../../const';
+import { selectAuthorizationStatus } from '../../store/selectors/offer';
+import { useAppSelector } from '../../hooks';
 
 type PrivateRouteProps = {
-  authorizationStatus: AuthorizationStatus;
   children: JSX.Element;
 }
 
-function PrivateRoute({authorizationStatus, children}: PrivateRouteProps): JSX.Element {
+export default function PrivateRoute({children}: PrivateRouteProps): JSX.Element {
+  const authStatus = useAppSelector(selectAuthorizationStatus);
+
   return(
-    authorizationStatus === AuthorizationStatus.Auth
+    authStatus === AuthorizationStatus.Auth
       ? children
       : <Navigate to={AppRoute.Login} />
   );
 }
-
-export default PrivateRoute;

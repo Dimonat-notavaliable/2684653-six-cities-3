@@ -1,17 +1,58 @@
+import React, { useState } from 'react';
+import { AuthData } from '../../types/auth-data';
+import { useAppDispatch } from '../../hooks';
+import { loginAction } from '../../store/api-action';
+
 function LoginPage(): JSX.Element {
+  const [loginData, setLoginData] = useState<AuthData>({
+    email: '',
+    password: ''
+  });
+
+  const dispatch = useAppDispatch();
+
+  const handleFieldChange: React.ChangeEventHandler<HTMLInputElement> = (evt) => {
+    const {name, value} = evt.target;
+    setLoginData({...loginData, [name]: value});
+  };
+
+  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (evt) => {
+    evt.preventDefault();
+
+    if (loginData.email && loginData.password) {
+      dispatch(loginAction(loginData));
+    }
+  };
+
   return (
     <main className="page__main page__main--login">
       <div className="page__login-container container">
         <section className="login">
           <h1 className="login__title">Sign in</h1>
-          <form className="login__form form" action="#" method="post">
+          <form
+            className="login__form form"
+            action=""
+            onSubmit={handleSubmit}
+          >
             <div className="login__input-wrapper form__input-wrapper">
               <label className="visually-hidden">E-mail</label>
-              <input className="login__input form__input" type="email" name="email" placeholder="Email" required />
+              <input
+                className="login__input form__input"
+                type="email" name="email" placeholder="Email"
+                onChange={handleFieldChange}
+                value={loginData.email}
+                required
+              />
             </div>
             <div className="login__input-wrapper form__input-wrapper">
               <label className="visually-hidden">Password</label>
-              <input className="login__input form__input" type="password" name="password" placeholder="Password" required />
+              <input
+                className="login__input form__input"
+                type="password" name="password" placeholder="Password"
+                onChange={handleFieldChange}
+                value={loginData.password}
+                required
+              />
             </div>
             <button className="login__submit form__submit button" type="submit">Sign in</button>
           </form>

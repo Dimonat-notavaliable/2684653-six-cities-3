@@ -6,8 +6,8 @@ import LoginPage from '../../pages/login-page';
 import FavoritesPage from '../../pages/favorites-page';
 import OfferPage from '../../pages/offer-page';
 import NotFoundPage from '../../pages/not-found-page';
-import PrivateRoute from '../private-route/private-route';
-import { AuthorizationStatus } from '../../const';
+import PrivateRoute from '../private-route';
+import PublicRoute from '../public-route';
 import { Comment } from '../../types/comment';
 
 type AppProps = {
@@ -28,12 +28,16 @@ function App({comments}: AppProps): JSX.Element {
           />
           <Route
             path={AppRoute.Login}
-            element={<LoginPage/>}
+            element={
+              <PublicRoute>
+                <LoginPage/>
+              </PublicRoute>
+            }
           />
           <Route
             path={AppRoute.Favorites}
             element={
-              <PrivateRoute authorizationStatus={AuthorizationStatus.Auth}>
+              <PrivateRoute>
                 <FavoritesPage />
               </PrivateRoute>
             }
