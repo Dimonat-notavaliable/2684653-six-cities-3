@@ -4,8 +4,9 @@ import { Provider } from 'react-redux';
 import App from './components/app/app';
 import { comments } from './mocks/reviews';
 import { store } from './store';
-import { checkAuthAction } from './store/api-action';
+import { checkAuthAction, fetchOffersAction } from './store/api-action';
 
+store.dispatch(fetchOffersAction());
 store.dispatch(checkAuthAction());
 
 const root = ReactDOM.createRoot(

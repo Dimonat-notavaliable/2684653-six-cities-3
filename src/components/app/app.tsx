@@ -9,12 +9,22 @@ import NotFoundPage from '../../pages/not-found-page';
 import PrivateRoute from '../private-route';
 import PublicRoute from '../public-route';
 import { Comment } from '../../types/comment';
+import { useAppSelector } from '../../hooks';
+import { selectIsOffersLoading } from '../../store/selectors';
 
 type AppProps = {
   comments: Comment[];
 }
 
 function App({comments}: AppProps): JSX.Element {
+  const isOffersLoading = useAppSelector(selectIsOffersLoading);
+
+  if (isOffersLoading) {
+    return (
+      <div>Loading...</div>
+    );
+  }
+
   return (
     <BrowserRouter>
       <Routes>
