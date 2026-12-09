@@ -1,5 +1,11 @@
-import axios, {AxiosInstance, InternalAxiosRequestConfig} from 'axios';
+import axios, {AxiosError, AxiosInstance, InternalAxiosRequestConfig} from 'axios';
+import { toast } from 'react-toastify';
 import { getToken } from './token';
+
+type DetailMessageType = {
+  type: string;
+  message: string;
+}
 
 const BACKEND_URL = 'https://15.design.htmlacademy.pro/six-cities';
 const REQUEST_TIMEOUT = 5000;
@@ -19,6 +25,17 @@ export const createApi = (): AxiosInstance => {
       }
 
       return config;
+    }
+  );
+
+  api.interceptors.response.use(
+    (response) => response,
+    (error: AxiosError<DetailMessageType>) => {
+      if (error.response) {
+        const detailMessage = error.response.data;
+
+        toast.warn(detailMessage.message);
+      }
     }
   );
 
