@@ -2,7 +2,7 @@ import { Cities } from '../../const';
 import CityFavorites from '../../components/city-favorites';
 import { City, Offer } from '../../types/offer';
 import { useAppSelector } from '../../hooks';
-import { selectOffers } from '../../store/selectors/offer';
+import { selectOffers } from '../../store/selectors';
 
 const getCityFavorites = (city: City, favorites: Offer[]) => favorites.filter((offer) => offer.city.name === city.name);
 

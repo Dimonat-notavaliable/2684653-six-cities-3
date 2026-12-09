@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom';
 import { AuthorizationStatus, AppRoute } from '../../const';
-import { selectAuthorizationStatus } from '../../store/selectors/offer';
+import { selectAuthorizationStatus } from '../../store/selectors';
 import { useAppSelector } from '../../hooks';
 
 type PrivateRouteProps = {
