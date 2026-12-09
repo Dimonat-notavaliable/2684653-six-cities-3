@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { changeCity } from '../../store/action';
 import { getCityOffers, offerSort } from '../../utils/offer';
-import { selectCity, selectOffers } from '../../store/selectors/offer';
+import { selectCity, selectOffers } from '../../store/selectors';
 
 function MainPage(): JSX.Element {
   const [selectedOfferId, setSelectedOfferId] = useState<string | undefined>(undefined);

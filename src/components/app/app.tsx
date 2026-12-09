@@ -1,20 +1,32 @@
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
-import { AppRoute } from '../../const';
+import { AppRoute, AuthorizationStatus } from '../../const';
 import MainPage from '../../pages/main-page';
 import Layout from '../layout';
 import LoginPage from '../../pages/login-page';
+import LoadingPage from '../../pages/loading-page';
 import FavoritesPage from '../../pages/favorites-page';
 import OfferPage from '../../pages/offer-page';
 import NotFoundPage from '../../pages/not-found-page';
-import PrivateRoute from '../private-route/private-route';
-import { AuthorizationStatus } from '../../const';
+import PrivateRoute from '../private-route';
+import PublicRoute from '../public-route';
 import { Comment } from '../../types/comment';
+import { useAppSelector } from '../../hooks';
+import { selectAuthorizationStatus, selectIsOffersLoading } from '../../store/selectors';
 
 type AppProps = {
   comments: Comment[];
 }
 
 function App({comments}: AppProps): JSX.Element {
+  const isOffersLoading = useAppSelector(selectIsOffersLoading);
+  const authStatus = useAppSelector(selectAuthorizationStatus);
+
+  if (isOffersLoading || authStatus === AuthorizationStatus.Unknown) {
+    return (
+      <LoadingPage />
+    );
+  }
+
   return (
     <BrowserRouter>
       <Routes>
@@ -28,12 +40,16 @@ function App({comments}: AppProps): JSX.Element {
           />
           <Route
             path={AppRoute.Login}
-            element={<LoginPage/>}
+            element={
+              <PublicRoute authorizationStatus={authStatus}>
+                <LoginPage/>
+              </PublicRoute>
+            }
           />
           <Route
             path={AppRoute.Favorites}
             element={
-              <PrivateRoute authorizationStatus={AuthorizationStatus.Auth}>
+              <PrivateRoute authorizationStatus={authStatus}>
                 <FavoritesPage />
               </PrivateRoute>
             }

@@ -5,7 +5,7 @@ import { Comment } from '../../types/comment';
 import { PlacesListType } from '../../const';
 import { Navigate, useParams } from 'react-router-dom';
 import { useAppSelector } from '../../hooks';
-import { selectOffers } from '../../store/selectors/offer';
+import { selectOffers } from '../../store/selectors';
 
 type OfferPageProps = {
   comments: Comment[];
