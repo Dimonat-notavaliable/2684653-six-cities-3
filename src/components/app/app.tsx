@@ -3,6 +3,7 @@ import { AppRoute, AuthorizationStatus } from '../../const';
 import MainPage from '../../pages/main-page';
 import Layout from '../layout';
 import LoginPage from '../../pages/login-page';
+import LoadingPage from '../../pages/loading-page';
 import FavoritesPage from '../../pages/favorites-page';
 import OfferPage from '../../pages/offer-page';
 import NotFoundPage from '../../pages/not-found-page';
@@ -22,7 +23,7 @@ function App({comments}: AppProps): JSX.Element {
 
   if (isOffersLoading || authStatus === AuthorizationStatus.Unknown) {
     return (
-      <div>Loading...</div>
+      <LoadingPage />
     );
   }
 
