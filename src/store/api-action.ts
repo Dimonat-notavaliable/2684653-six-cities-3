@@ -17,7 +17,7 @@ type AppThunkConfig = {
 }
 
 export const fetchOffersAction = createAsyncThunk<Offer[], undefined, AppThunkConfig>(
-  'data/fetchOffers',
+  'main/fetchOffers',
   async (_arg, {extra: api}) => {
     const response = await api.get<Offer[]>(APIRoute.Offers);
     return response.data;

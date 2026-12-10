@@ -38,6 +38,6 @@ const mainSlice = createSlice({
   }
 });
 
-const mainActions = mainSlice.actions;
+const mainActions = {...mainSlice.actions, fetchOffersAction};
 
 export {mainActions, mainSlice};
