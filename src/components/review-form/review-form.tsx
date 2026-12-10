@@ -1,12 +1,5 @@
 import { useState, ReactEventHandler } from 'react';
-
-const Ratings = [
-  {value: 5, title: 'perfect'},
-  {value: 4, title: 'good'},
-  {value: 3, title: 'not bad'},
-  {value: 2, title: 'badly'},
-  {value: 1, title: 'terribly'}
-];
+import { UserReview } from '../../types/comment';
 
 type StarInputProps = {
   id: string;
@@ -15,6 +8,21 @@ type StarInputProps = {
   checked?: boolean;
   onChange?: ReactEventHandler<HTMLInputElement>;
 }
+
+type ReviewFormProps = {
+  handleFormSubmit: (
+    userReview: UserReview,
+    onResult: (ok: boolean) => void
+  ) => void;
+}
+
+const Ratings = [
+  {value: 5, title: 'perfect'},
+  {value: 4, title: 'good'},
+  {value: 3, title: 'not bad'},
+  {value: 2, title: 'badly'},
+  {value: 1, title: 'terribly'}
+];
 
 function StarInput({id, value, title, checked, onChange}: StarInputProps): JSX.Element {
   return (
@@ -37,7 +45,7 @@ function StarInput({id, value, title, checked, onChange}: StarInputProps): JSX.E
   );
 }
 
-export default function ReviewForm(): JSX.Element {
+export default function ReviewForm({handleFormSubmit}: ReviewFormProps): JSX.Element {
   const [userReview, setUserReview] = useState({
     rating: 0,
     review: ''
@@ -48,8 +56,23 @@ export default function ReviewForm(): JSX.Element {
     setUserReview({...userReview, [name]: value});
   };
 
+  const handleSubmit: ReactEventHandler<HTMLFormElement> = (evt) => {
+    evt.preventDefault();
+    if (userReview.rating && userReview.review) {
+      handleFormSubmit(userReview, (result) => {
+        if (result) {
+          setUserReview({rating: 0, review: ''});
+        }
+      });
+    }
+  };
+
   return (
-    <form className="reviews__form form" action="#" method="post">
+    <form
+      className="reviews__form form"
+      action="" method="post"
+      onSubmit={handleSubmit}
+    >
       <label className="reviews__label form__label" htmlFor="review">Your review</label>
       <div className="reviews__rating-form form__rating">
         {

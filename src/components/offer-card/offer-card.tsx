@@ -2,11 +2,13 @@ import ReviewForm from '../review-form';
 import ReviewsList from '../reviews-list';
 import { DetailedOffer } from '../../types/offer';
 import { capitalize } from '../../utils/utils';
-import { AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
+import { APIRoute, AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
 import { Circles } from 'react-loader-spinner';
 import { useAppSelector } from '../../hooks';
 import { userSelectors } from '../../store/selectors';
 import useComments from '../../hooks/use-comments';
+import { UserReview } from '../../types/comment';
+import { api } from '../../store';
 
 type OfferProps = {
   offer: DetailedOffer;
@@ -17,6 +19,15 @@ export default function OfferCard({offer}: OfferProps): JSX.Element {
   const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
 
   const {comments, isLoading: isCommentsLoading} = useComments(offer.id);
+
+  const handleReviewSubmit = (
+    {rating, review}: UserReview,
+    onResult: (ok: boolean) => void
+  ) => {
+    api.post(`${APIRoute.Comments}/${offer.id}`, {comment: review, rating: Number(rating)})
+      .then(() => onResult(true))
+      .catch(() => onResult(false));
+  };
 
   return (
     <div className="offer__container container">
@@ -95,7 +106,7 @@ export default function OfferCard({offer}: OfferProps): JSX.Element {
         <section className="offer__reviews reviews">
           {isCommentsLoading && <Circles />}
           {!isCommentsLoading && <ReviewsList comments={comments} />}
-          {!isCommentsLoading && authorizationStatus === AuthorizationStatus.Auth && <ReviewForm />}
+          {!isCommentsLoading && authorizationStatus === AuthorizationStatus.Auth && <ReviewForm handleFormSubmit={handleReviewSubmit} />}
         </section>
       </div>
     </div>

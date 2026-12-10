@@ -7,3 +7,8 @@ export type Comment = {
   comment: string;
   rating: number;
 }
+
+export type UserReview = {
+  rating: number;
+  review: string;
+}
