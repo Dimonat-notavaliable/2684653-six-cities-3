@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import Logo from '../logo/logo';
 import { AppRoute, AuthorizationStatus } from '../../const';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { selectAuthorizationStatus } from '../../store/selectors';
+import { selectAuthorizationStatus, selectCurrentUser } from '../../store/selectors';
 import { logoutAction } from '../../store/api-action';
 
 type HeaderProps = {
@@ -11,6 +11,7 @@ type HeaderProps = {
 
 function Header({shouldRenderUser}: HeaderProps): JSX.Element {
   const authorizationStatus = useAppSelector(selectAuthorizationStatus);
+  const currentUser = useAppSelector(selectCurrentUser);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -33,13 +34,13 @@ function Header({shouldRenderUser}: HeaderProps): JSX.Element {
               <nav className="header__nav">
                 <ul className="header__nav-list">
                   {
-                    authorizationStatus === AuthorizationStatus.Auth && (
+                    (authorizationStatus === AuthorizationStatus.Auth && currentUser) && (
                       <>
                         <li className="header__nav-item user">
                           <NavLink className="header__nav-link header__nav-link--profile" to={AppRoute.Favorites}>
                             <div className="header__avatar-wrapper user__avatar-wrapper">
                             </div>
-                            <span className="header__user-name user__name">Oliver.conner@gmail.com</span>
+                            <span className="header__user-name user__name">{currentUser.email}</span>
                             <span className="header__favorite-count">3</span>
                           </NavLink>
                         </li>

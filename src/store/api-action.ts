@@ -29,7 +29,8 @@ export const checkAuthAction = createAsyncThunk<void, undefined, AppThunkConfig>
   'user/checkAuth',
   async (_arg, {dispatch, extra: api}) => {
     try {
-      await api.get(APIRoute.Login);
+      const {data} = await api.get<UserData>(APIRoute.Login);
+      dispatch(userActions.setCurrentUser(data));
       dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
     } catch {
       dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
@@ -40,8 +41,10 @@ export const checkAuthAction = createAsyncThunk<void, undefined, AppThunkConfig>
 export const loginAction = createAsyncThunk<void, AuthData, AppThunkConfig>(
   'user/login',
   async ({email, password}, {dispatch, extra: api}) => {
-    const {data: {token}} = await api.post<UserData>(APIRoute.Login, {email, password});
-    saveToken(token);
+    const {data} = await api.post<UserData>(APIRoute.Login, {email, password});
+
+    saveToken(data.token);
+    dispatch(userActions.setCurrentUser(data));
     dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
   }
 );
@@ -50,7 +53,9 @@ export const logoutAction = createAsyncThunk<void, undefined, AppThunkConfig>(
   'user/logout',
   async (_arg, {dispatch, extra: api}) => {
     await api.delete(APIRoute.Logout);
+
     dropToken();
+    dispatch(userActions.setCurrentUser(null));
     dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
   }
 );
