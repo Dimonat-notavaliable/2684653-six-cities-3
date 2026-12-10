@@ -8,7 +8,6 @@ import FavoritesPage from '../../pages/favorites-page';
 import OfferPage from '../../pages/offer-page';
 import NotFoundPage from '../../pages/not-found-page';
 import PrivateRoute from '../private-route';
-import PublicRoute from '../public-route';
 import HistoryRouter from '../history-router';
 import { useAppSelector } from '../../hooks';
 import { userSelectors, mainSelectors } from '../../store/selectors';
@@ -38,15 +37,15 @@ function App(): JSX.Element {
           <Route
             path={AppRoute.Login}
             element={
-              <PublicRoute authorizationStatus={authStatus}>
+              <PrivateRoute onlyUnAuth>
                 <LoginPage/>
-              </PublicRoute>
+              </PrivateRoute>
             }
           />
           <Route
             path={AppRoute.Favorites}
             element={
-              <PrivateRoute authorizationStatus={authStatus}>
+              <PrivateRoute>
                 <FavoritesPage />
               </PrivateRoute>
             }
