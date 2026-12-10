@@ -4,11 +4,11 @@ import { Provider } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import App from './components/app/app';
 import { store } from './store';
-import { checkAuthAction } from './store/api-action';
 import { mainActions } from './store/slices/main';
+import { userActions } from './store/slices/user';
 
 store.dispatch(mainActions.fetchOffersAction());
-store.dispatch(checkAuthAction());
+store.dispatch(userActions.checkAuthAction());
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement

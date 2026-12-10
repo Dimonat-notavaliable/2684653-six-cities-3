@@ -9,11 +9,13 @@ const mainSelectors = {
   selectStatus: selectMainStatus,
 };
 
-const selectCurrentUser = (state: State) => state.user.currentUser;
+const selectUser = (state: State) => state.user.user;
 const selectAuthorizationStatus = (state: State) => state.user.authorizationStatus;
+const selectUserStatus = (state: State) => state.user.status;
 const userSelectors = {
-  selectCurrentUser,
+  selectUser,
   selectAuthorizationStatus,
+  selectStatus: selectUserStatus
 };
 
 const selectOffer = (state: State) => state.offer.offer;

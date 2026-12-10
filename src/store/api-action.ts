@@ -1,13 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { AppDispatch, State } from '../types/state';
 import { AxiosInstance } from 'axios';
-import { APIRoute, AppRoute, AuthorizationStatus } from '../const';
+import { APIRoute } from '../const';
 import { AuthData } from '../types/auth-data';
 import { UserData } from '../types/user-data';
 import { dropToken, saveToken } from '../services/token';
 import { DetailedOffer, Offer } from '../types/offer';
-import { userActions } from './slices/user';
-import { redirectToRoute } from './redirect-action';
 import { Comment } from '../types/comment';
 
 type AppThunkConfig = {
@@ -49,38 +47,27 @@ export const fetchReviewsAction = createAppAsyncThunk<Comment[], DetailedOffer['
   }
 );
 
-export const checkAuthAction = createAsyncThunk<void, undefined, AppThunkConfig>(
+export const checkAuthAction = createAppAsyncThunk<UserData, undefined>(
   'user/checkAuth',
-  async (_arg, {dispatch, extra: api}) => {
-    try {
-      const {data} = await api.get<UserData>(APIRoute.Login);
-      dispatch(userActions.setCurrentUser(data));
-      dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
-    } catch {
-      dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
-    }
+  async (_arg, {extra: api}) => {
+    const response = await api.get<UserData>(APIRoute.Login);
+    return response.data;
   }
 );
 
-export const loginAction = createAsyncThunk<void, AuthData, AppThunkConfig>(
+export const loginAction = createAppAsyncThunk<UserData, AuthData>(
   'user/login',
-  async ({email, password}, {dispatch, extra: api}) => {
-    const {data} = await api.post<UserData>(APIRoute.Login, {email, password});
-
-    saveToken(data.token);
-    dispatch(userActions.setCurrentUser(data));
-    dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
-    dispatch(redirectToRoute(AppRoute.Root));
+  async ({email, password}, {extra: api}) => {
+    const response = await api.post<UserData>(APIRoute.Login, {email, password});
+    saveToken(response.data.token);
+    return response.data;
   }
 );
 
-export const logoutAction = createAsyncThunk<void, undefined, AppThunkConfig>(
+export const logoutAction = createAppAsyncThunk<void, undefined>(
   'user/logout',
-  async (_arg, {dispatch, extra: api}) => {
+  async (_arg, {extra: api}) => {
     await api.delete(APIRoute.Logout);
-
     dropToken();
-    dispatch(userActions.setCurrentUser(null));
-    dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
   }
 );
