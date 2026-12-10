@@ -1,39 +1,39 @@
 import OfferCard from '../../components/offer-card';
 import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
-import { PlacesListType } from '../../const';
-import { Navigate, useParams } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../../hooks';
+import { PlacesListType, RequestStatus } from '../../const';
+import { useParams } from 'react-router-dom';
+import { useActionCreators, useAppSelector } from '../../hooks';
 import { offerSelectors } from '../../store/selectors';
-import { fetchDetailedOfferAction } from '../../store/api-action';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import LoadingPage from '../loading-page';
-import useNearbyOffers from '../../hooks/use-nearby-offers';
+import { offerActions } from '../../store/slices/offer';
+import { reviewActions } from '../../store/slices/review';
+import NotFoundPage from '../not-found-page';
 
 function OfferPage(): JSX.Element {
   const {id: offerId} = useParams();
-  const offer = useAppSelector(offerSelectors.selectCurrentOffer);
-  const isOfferLoading = useAppSelector(offerSelectors.selectIsOfferLoading);
 
-  const dispatch = useAppDispatch();
+  const offer = useAppSelector(offerSelectors.selectOffer);
+  const status = useAppSelector(offerSelectors.selectStatus);
+  const nearbyOffers = useAppSelector(offerSelectors.selectNearbyOffers);
 
-  const [isRequested, setIsRequested] = useState(false);
+  const {fetchNearbyAction, fetchOfferAction} = useActionCreators(offerActions);
+  const {fetchReviewsAction} = useActionCreators(reviewActions);
+
   useEffect(() => {
     if (offerId) {
-      setIsRequested(true);
-      dispatch(fetchDetailedOfferAction(offerId));
+      Promise.all([fetchOfferAction(offerId), fetchNearbyAction(offerId), fetchReviewsAction(offerId)]);
     }
-  }, [dispatch, offerId]);
-
-  const {similarOffers, isLoading: isSimilarOffersLoading} = useNearbyOffers(offerId);
+  }, [offerId, fetchNearbyAction, fetchOfferAction, fetchReviewsAction]);
 
 
-  if (!isRequested || isOfferLoading) {
+  if (status === RequestStatus.Loading || status === RequestStatus.Idle) {
     return <LoadingPage />;
   }
 
-  if (offer === null) {
-    return <Navigate to='/'></Navigate>;
+  if (status === RequestStatus.Failed || offer === null) {
+    return <NotFoundPage/>;
   }
 
   return (
@@ -53,22 +53,18 @@ function OfferPage(): JSX.Element {
         <OfferCard offer={offer} />
         <Map
           city={offer.city}
-          offers={similarOffers}
+          offers={nearbyOffers}
           className="offer__map map"
         />
       </section>
       <div className="container">
-        {
-          !isSimilarOffersLoading && (
-            <section className="near-places places">
-              <h2 className="near-places__title">Other places in the neighbourhood</h2>
-              <PlacesList
-                type={PlacesListType.Offer}
-                offers={similarOffers}
-              />
-            </section>
-          )
-        }
+        <section className="near-places places">
+          <h2 className="near-places__title">Other places in the neighbourhood</h2>
+          <PlacesList
+            type={PlacesListType.Offer}
+            offers={nearbyOffers}
+          />
+        </section>
       </div>
     </main>
   );

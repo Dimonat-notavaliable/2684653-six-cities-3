@@ -8,15 +8,16 @@ import { dropToken, saveToken } from '../services/token';
 import { DetailedOffer, Offer } from '../types/offer';
 import { userActions } from './slices/user';
 import { redirectToRoute } from './redirect-action';
-import { offerActions } from './slices/offer';
+import { Comment } from '../types/comment';
 
 type AppThunkConfig = {
   dispatch: AppDispatch;
   state: State;
   extra: AxiosInstance;
 }
+const createAppAsyncThunk = createAsyncThunk.withTypes<AppThunkConfig>();
 
-export const fetchOffersAction = createAsyncThunk<Offer[], undefined, AppThunkConfig>(
+export const fetchOffersAction = createAppAsyncThunk<Offer[], undefined>(
   'main/fetchOffers',
   async (_arg, {extra: api}) => {
     const response = await api.get<Offer[]>(APIRoute.Offers);
@@ -24,18 +25,27 @@ export const fetchOffersAction = createAsyncThunk<Offer[], undefined, AppThunkCo
   }
 );
 
-export const fetchDetailedOfferAction = createAsyncThunk<void, DetailedOffer['id'], AppThunkConfig>(
-  'data/fetchDetailedOffer',
-  async (offerId, {dispatch, extra: api}) => {
-    try {
-      dispatch(offerActions.setOfferLoadingStatus(true));
-      const {data} = await api.get<DetailedOffer>(`${APIRoute.Offers}/${offerId}`);
-      dispatch(offerActions.setCurrentOffer(data));
-    } catch {
-      dispatch(offerActions.setCurrentOffer(null));
-    } finally {
-      dispatch(offerActions.setOfferLoadingStatus(false));
-    }
+export const fetchOfferAction = createAppAsyncThunk<DetailedOffer, DetailedOffer['id']>(
+  'offer/fetchOffer',
+  async (offerId, {extra: api}) => {
+    const response = await api.get<DetailedOffer>(`${APIRoute.Offers}/${offerId}`);
+    return response.data;
+  }
+);
+
+export const fetchNearbyAction = createAppAsyncThunk<Offer[], DetailedOffer['id']>(
+  'offer/fetchNearby',
+  async (offerId, {extra: api}) => {
+    const response = await api.get<Offer[]>(`${APIRoute.Offers}/${offerId}/nearby`);
+    return response.data;
+  }
+);
+
+export const fetchReviewsAction = createAppAsyncThunk<Comment[], DetailedOffer['id']>(
+  'review/fetchReviews',
+  async (offerId, {extra: api}) => {
+    const response = await api.get<Comment[]>(`${APIRoute.Comments}/${offerId}`);
+    return response.data;
   }
 );
 

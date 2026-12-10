@@ -2,11 +2,11 @@ import { State } from '../types/state';
 
 const selectOffers = (state: State) => state.main.offers;
 const selectCity = (state: State) => state.main.city;
-const selectStatus = (state: State) => state.main.status;
+const selectMainStatus = (state: State) => state.main.status;
 const mainSelectors = {
   selectOffers,
   selectCity,
-  selectStatus,
+  selectStatus: selectMainStatus,
 };
 
 const selectCurrentUser = (state: State) => state.user.currentUser;
@@ -16,11 +16,20 @@ const userSelectors = {
   selectAuthorizationStatus,
 };
 
-const selectCurrentOffer = (state: State) => state.offer.currentOffer;
-const selectIsOfferLoading = (state: State) => state.offer.isOfferLoading;
+const selectOffer = (state: State) => state.offer.offer;
+const selectOfferStatus = (state: State) => state.offer.status;
+const selectNearbyOffers = (state: State) => state.offer.nearby;
 const offerSelectors = {
-  selectCurrentOffer,
-  selectIsOfferLoading
+  selectOffer,
+  selectNearbyOffers,
+  selectStatus: selectOfferStatus
 };
 
-export {mainSelectors, userSelectors, offerSelectors};
+const selectReviews = (state: State) => state.review.reviews;
+const selectReviewStatus = (state: State) => state.review.status;
+const reviewSelectors = {
+  selectReviews,
+  selectStatus: selectReviewStatus
+};
+
+export {mainSelectors, userSelectors, offerSelectors, reviewSelectors};

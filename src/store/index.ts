@@ -4,11 +4,13 @@ import { redirect } from '../middleware/redirect';
 import { mainSlice } from './slices/main';
 import { userSlice } from './slices/user';
 import { offerSlice } from './slices/offer';
+import { reviewSlice } from './slices/review';
 
 export const appReducer = combineReducers({
   [mainSlice.name]: mainSlice.reducer,
   [userSlice.name]: userSlice.reducer,
   [offerSlice.name]: offerSlice.reducer,
+  [reviewSlice.name]: reviewSlice.reducer
 });
 
 export const api = createApi();

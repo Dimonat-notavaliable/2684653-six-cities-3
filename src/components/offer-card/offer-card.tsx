@@ -3,10 +3,8 @@ import ReviewsList from '../reviews-list';
 import { DetailedOffer } from '../../types/offer';
 import { capitalize } from '../../utils/utils';
 import { APIRoute, AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
-import { Circles } from 'react-loader-spinner';
 import { useAppSelector } from '../../hooks';
 import { userSelectors } from '../../store/selectors';
-import useComments from '../../hooks/use-comments';
 import { UserReview } from '../../types/comment';
 import { api } from '../../store';
 
@@ -17,8 +15,6 @@ type OfferProps = {
 export default function OfferCard({offer}: OfferProps): JSX.Element {
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
   const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
-
-  const {comments, isLoading: isCommentsLoading} = useComments(offer.id);
 
   const handleReviewSubmit = (
     {rating, review}: UserReview,
@@ -104,9 +100,8 @@ export default function OfferCard({offer}: OfferProps): JSX.Element {
           </div>
         </div>
         <section className="offer__reviews reviews">
-          {isCommentsLoading && <Circles />}
-          {!isCommentsLoading && <ReviewsList comments={comments} />}
-          {!isCommentsLoading && authorizationStatus === AuthorizationStatus.Auth && <ReviewForm handleFormSubmit={handleReviewSubmit} />}
+          <ReviewsList />
+          {authorizationStatus === AuthorizationStatus.Auth && <ReviewForm handleFormSubmit={handleReviewSubmit} />}
         </section>
       </div>
     </div>
