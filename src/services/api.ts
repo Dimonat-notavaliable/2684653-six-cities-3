@@ -9,6 +9,7 @@ type DetailMessageType = {
 
 const BACKEND_URL = 'https://15.design.htmlacademy.pro/six-cities';
 const REQUEST_TIMEOUT = 5000;
+const UNAUTHORIZED_STATUS = 401;
 
 export const createApi = (): AxiosInstance => {
   const api = axios.create({
@@ -31,11 +32,13 @@ export const createApi = (): AxiosInstance => {
   api.interceptors.response.use(
     (response) => response,
     (error: AxiosError<DetailMessageType>) => {
-      if (error.response) {
+      if (error.response && error.response.status !== UNAUTHORIZED_STATUS) {
         const detailMessage = error.response.data;
 
         toast.warn(detailMessage.message);
       }
+
+      throw(error);
     }
   );
 

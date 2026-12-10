@@ -13,7 +13,7 @@ const compareOfferRating = (offerA: Offer, offerB: Offer) => offerB.rating - off
 export const getCityOffers = (city: City, offers: Offer[]): Offer[] => offers.filter((offer) => offer.city.name === city.name);
 
 export const offerSort = {
-  [SortType.Default]: null,
+  [SortType.Default]: undefined,
   [SortType.PriceLowHigh]: getPriceComparator(),
   [SortType.PriceHighLow]: getPriceComparator(true),
   [SortType.Rating]: compareOfferRating
