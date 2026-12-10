@@ -41,6 +41,10 @@ export enum APIRoute {
   Comments = '/comments'
 }
 
+export enum RequestStatus {
+  Idle, Loading, Success, Failed
+}
+
 export const URL_MARKER_DEFAULT = './img/pin.svg';
 
 export const URL_MARKER_CURRENT = './img/pin-active.svg';

@@ -1,5 +1,5 @@
 import {Route, Routes} from 'react-router-dom';
-import { AppRoute, AuthorizationStatus } from '../../const';
+import { AppRoute, AuthorizationStatus, RequestStatus } from '../../const';
 import MainPage from '../../pages/main-page';
 import Layout from '../layout';
 import LoginPage from '../../pages/login-page';
@@ -15,10 +15,10 @@ import { userSelectors, mainSelectors } from '../../store/selectors';
 import browserHistory from '../../browser-history';
 
 function App(): JSX.Element {
-  const isOffersLoading = useAppSelector(mainSelectors.selectIsOffersLoading);
+  const offersStatus = useAppSelector(mainSelectors.selectStatus);
   const authStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
 
-  if (isOffersLoading || authStatus === AuthorizationStatus.Unknown) {
+  if (offersStatus === RequestStatus.Loading || authStatus === AuthorizationStatus.Unknown) {
     return (
       <LoadingPage />
     );

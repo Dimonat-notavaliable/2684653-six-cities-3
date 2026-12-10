@@ -6,7 +6,6 @@ import { AuthData } from '../types/auth-data';
 import { UserData } from '../types/user-data';
 import { dropToken, saveToken } from '../services/token';
 import { DetailedOffer, Offer } from '../types/offer';
-import { mainActions } from './slices/main';
 import { userActions } from './slices/user';
 import { redirectToRoute } from './redirect-action';
 import { offerActions } from './slices/offer';
@@ -17,13 +16,11 @@ type AppThunkConfig = {
   extra: AxiosInstance;
 }
 
-export const fetchOffersAction = createAsyncThunk<void, undefined, AppThunkConfig>(
+export const fetchOffersAction = createAsyncThunk<Offer[], undefined, AppThunkConfig>(
   'data/fetchOffers',
-  async (_arg, {dispatch, extra: api}) => {
-    dispatch(mainActions.setOffersLoadingStatus(true));
-    const {data} = await api.get<Offer[]>(APIRoute.Offers);
-    dispatch(mainActions.setOffersLoadingStatus(false));
-    dispatch(mainActions.loadOffers(data));
+  async (_arg, {extra: api}) => {
+    const response = await api.get<Offer[]>(APIRoute.Offers);
+    return response.data;
   }
 );
 

@@ -24,17 +24,7 @@ export type Offer = {
   rating: number;
 };
 
-export type DetailedOffer = {
-  id: string;
-  title: string;
-  type: string;
-  price: number;
-  previewImage: string;
-  city: City;
-  location: Location;
-  isFavorite: boolean;
-  isPremium: boolean;
-  rating: number;
+export type DetailedOffer = Offer & {
   description: string;
   bedrooms: number;
   goods: string[];

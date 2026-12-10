@@ -2,11 +2,11 @@ import { State } from '../types/state';
 
 const selectOffers = (state: State) => state.main.offers;
 const selectCity = (state: State) => state.main.city;
-const selectIsOffersLoading = (state: State) => state.main.isOffersLoading;
+const selectStatus = (state: State) => state.main.status;
 const mainSelectors = {
   selectOffers,
   selectCity,
-  selectIsOffersLoading,
+  selectStatus,
 };
 
 const selectCurrentUser = (state: State) => state.user.currentUser;

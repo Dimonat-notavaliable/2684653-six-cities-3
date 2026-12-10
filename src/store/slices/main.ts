@@ -1,32 +1,40 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
-import { Cities } from '../../const';
+import { Cities, RequestStatus } from '../../const';
 import { Offer, City } from '../../types/offer';
+import { fetchOffersAction } from '../api-action';
 
 type MainState = {
   city: City;
   offers: Offer[];
-  isOffersLoading: boolean;
+  status: RequestStatus;
 };
 
 const initialState: MainState = {
   city: Cities[0],
   offers: [],
-  isOffersLoading: false
+  status: RequestStatus.Idle
 };
 
 const mainSlice = createSlice({
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchOffersAction.pending, (state) => {
+        state.status = RequestStatus.Loading;
+      })
+      .addCase(fetchOffersAction.fulfilled, (state, action) => {
+        state.status = RequestStatus.Success;
+        state.offers = action.payload;
+      })
+      .addCase(fetchOffersAction.rejected, (state) => {
+        state.status = RequestStatus.Failed;
+      });
+  },
   initialState,
   name: 'main',
   reducers: {
     changeCity: (state, action: PayloadAction<City>) => {
       state.city = action.payload;
-    },
-    loadOffers: (state, action: PayloadAction<Offer[]>) => {
-      state.offers = action.payload;
-    },
-    setOffersLoadingStatus: (state, action: PayloadAction<boolean>) => {
-      state.isOffersLoading = action.payload;
-    },
+    }
   }
 });
 
