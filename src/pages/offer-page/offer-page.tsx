@@ -1,28 +1,23 @@
 import OfferCard from '../../components/offer-card';
 import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
-import { Comment } from '../../types/comment';
 import { PlacesListType } from '../../const';
 import { Navigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { offerSelectors } from '../../store/selectors';
-import { Offer } from '../../types/offer';
 import { fetchDetailedOfferAction } from '../../store/api-action';
 import { useEffect, useState } from 'react';
 import LoadingPage from '../loading-page';
+import useNearbyOffers from '../../hooks/use-nearby-offers';
 
-type OfferPageProps = {
-  comments: Comment[];
-};
-
-function OfferPage({comments}: OfferPageProps): JSX.Element {
+function OfferPage(): JSX.Element {
   const {id: offerId} = useParams();
   const offer = useAppSelector(offerSelectors.selectCurrentOffer);
   const isOfferLoading = useAppSelector(offerSelectors.selectIsOfferLoading);
+
   const dispatch = useAppDispatch();
 
   const [isRequested, setIsRequested] = useState(false);
-
   useEffect(() => {
     if (offerId) {
       setIsRequested(true);
@@ -30,7 +25,8 @@ function OfferPage({comments}: OfferPageProps): JSX.Element {
     }
   }, [dispatch, offerId]);
 
-  const similarOffers: Offer[] = [];
+  const {similarOffers, isLoading: isSimilarOffersLoading} = useNearbyOffers(offerId);
+
 
   if (!isRequested || isOfferLoading) {
     return <LoadingPage />;
@@ -54,7 +50,7 @@ function OfferPage({comments}: OfferPageProps): JSX.Element {
             }
           </div>
         </div>
-        <OfferCard offer={offer} comments={comments} />
+        <OfferCard offer={offer} />
         <Map
           city={offer.city}
           offers={similarOffers}
@@ -62,13 +58,17 @@ function OfferPage({comments}: OfferPageProps): JSX.Element {
         />
       </section>
       <div className="container">
-        <section className="near-places places">
-          <h2 className="near-places__title">Other places in the neighbourhood</h2>
-          <PlacesList
-            type={PlacesListType.Offer}
-            offers={similarOffers}
-          />
-        </section>
+        {
+          !isSimilarOffersLoading && (
+            <section className="near-places places">
+              <h2 className="near-places__title">Other places in the neighbourhood</h2>
+              <PlacesList
+                type={PlacesListType.Offer}
+                offers={similarOffers}
+              />
+            </section>
+          )
+        }
       </div>
     </main>
   );

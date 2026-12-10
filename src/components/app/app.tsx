@@ -10,16 +10,11 @@ import NotFoundPage from '../../pages/not-found-page';
 import PrivateRoute from '../private-route';
 import PublicRoute from '../public-route';
 import HistoryRouter from '../history-router';
-import { Comment } from '../../types/comment';
 import { useAppSelector } from '../../hooks';
 import { userSelectors, mainSelectors } from '../../store/selectors';
 import browserHistory from '../../browser-history';
 
-type AppProps = {
-  comments: Comment[];
-}
-
-function App({comments}: AppProps): JSX.Element {
+function App(): JSX.Element {
   const isOffersLoading = useAppSelector(mainSelectors.selectIsOffersLoading);
   const authStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
 
@@ -58,7 +53,7 @@ function App({comments}: AppProps): JSX.Element {
           />
           <Route
             path={AppRoute.Offer}
-            element={<OfferPage comments={comments}/>}
+            element={<OfferPage/>}
           />
           <Route
             path='*'

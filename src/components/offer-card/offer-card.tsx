@@ -1,17 +1,22 @@
 import ReviewForm from '../review-form';
 import ReviewsList from '../reviews-list';
 import { DetailedOffer } from '../../types/offer';
-import { Comment } from '../../types/comment';
 import { capitalize } from '../../utils/utils';
-import { MAX_OFFER_RATING } from '../../const';
+import { AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
+import { Circles } from 'react-loader-spinner';
+import { useAppSelector } from '../../hooks';
+import { userSelectors } from '../../store/selectors';
+import useComments from '../../hooks/use-comments';
 
 type OfferProps = {
   offer: DetailedOffer;
-  comments: Comment[];
 }
 
-export default function OfferCard({offer, comments}: OfferProps): JSX.Element {
+export default function OfferCard({offer}: OfferProps): JSX.Element {
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
+  const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
+
+  const {comments, isLoading: isCommentsLoading} = useComments(offer.id);
 
   return (
     <div className="offer__container container">
@@ -88,8 +93,9 @@ export default function OfferCard({offer, comments}: OfferProps): JSX.Element {
           </div>
         </div>
         <section className="offer__reviews reviews">
-          <ReviewsList comments={comments} />
-          <ReviewForm />
+          {isCommentsLoading && <Circles />}
+          {!isCommentsLoading && <ReviewsList comments={comments} />}
+          {!isCommentsLoading && authorizationStatus === AuthorizationStatus.Auth && <ReviewForm />}
         </section>
       </div>
     </div>

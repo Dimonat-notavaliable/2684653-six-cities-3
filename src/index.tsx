@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import App from './components/app/app';
-import { comments } from './mocks/reviews';
 import { store } from './store';
 import { checkAuthAction, fetchOffersAction } from './store/api-action';
 
@@ -18,9 +17,7 @@ root.render(
   <React.StrictMode>
     <Provider store={store}>
       <ToastContainer />
-      <App
-        comments={comments}
-      />
+      <App/>
     </Provider>
   </React.StrictMode>
 );
