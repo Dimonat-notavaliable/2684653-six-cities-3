@@ -4,8 +4,12 @@ import Map from '../../components/map';
 import { Comment } from '../../types/comment';
 import { PlacesListType } from '../../const';
 import { Navigate, useParams } from 'react-router-dom';
-import { useAppSelector } from '../../hooks';
-import { mainSelectors } from '../../store/selectors';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { offerSelectors } from '../../store/selectors';
+import { Offer } from '../../types/offer';
+import { fetchDetailedOfferAction } from '../../store/api-action';
+import { useEffect, useState } from 'react';
+import LoadingPage from '../loading-page';
 
 type OfferPageProps = {
   comments: Comment[];
@@ -13,13 +17,26 @@ type OfferPageProps = {
 
 function OfferPage({comments}: OfferPageProps): JSX.Element {
   const {id: offerId} = useParams();
+  const offer = useAppSelector(offerSelectors.selectCurrentOffer);
+  const isOfferLoading = useAppSelector(offerSelectors.selectIsOfferLoading);
+  const dispatch = useAppDispatch();
 
-  const offers = useAppSelector(mainSelectors.selectOffers);
-  const offer = offers.find((value) => value.id === offerId);
+  const [isRequested, setIsRequested] = useState(false);
 
-  const similarOffers = offers.filter((value) => value.id !== offerId);
+  useEffect(() => {
+    if (offerId) {
+      setIsRequested(true);
+      dispatch(fetchDetailedOfferAction(offerId));
+    }
+  }, [dispatch, offerId]);
 
-  if (offer === undefined) {
+  const similarOffers: Offer[] = [];
+
+  if (!isRequested || isOfferLoading) {
+    return <LoadingPage />;
+  }
+
+  if (offer === null) {
     return <Navigate to='/'></Navigate>;
   }
 

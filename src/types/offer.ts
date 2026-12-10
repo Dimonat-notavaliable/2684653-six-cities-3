@@ -22,12 +22,6 @@ export type Offer = {
   isFavorite: boolean;
   isPremium: boolean;
   rating: number;
-  description: string;
-  bedrooms: number;
-  goods: string[];
-  host: User;
-  images: string[];
-  maxAdults: 4;
 };
 
 export type DetailedOffer = {

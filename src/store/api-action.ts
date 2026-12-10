@@ -32,7 +32,7 @@ export const fetchDetailedOfferAction = createAsyncThunk<void, DetailedOffer['id
   async (offerId, {dispatch, extra: api}) => {
     try {
       dispatch(offerActions.setOfferLoadingStatus(true));
-      const {data} = await api.get<DetailedOffer>(`${AppRoute.Offer}/${offerId}`);
+      const {data} = await api.get<DetailedOffer>(`${APIRoute.Offers}/${offerId}`);
       dispatch(offerActions.setCurrentOffer(data));
     } catch {
       dispatch(offerActions.setCurrentOffer(null));
