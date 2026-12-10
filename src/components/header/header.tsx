@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import Logo from '../logo/logo';
 import { AppRoute, AuthorizationStatus } from '../../const';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { selectAuthorizationStatus, selectCurrentUser } from '../../store/selectors';
+import { userSelectors } from '../../store/selectors';
 import { logoutAction } from '../../store/api-action';
 
 type HeaderProps = {
@@ -10,8 +10,8 @@ type HeaderProps = {
 }
 
 function Header({shouldRenderUser}: HeaderProps): JSX.Element {
-  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
-  const currentUser = useAppSelector(selectCurrentUser);
+  const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
+  const currentUser = useAppSelector(userSelectors.selectCurrentUser);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();

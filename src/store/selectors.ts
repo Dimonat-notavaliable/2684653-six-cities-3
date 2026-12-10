@@ -3,8 +3,17 @@ import { State } from '../types/state';
 const selectOffers = (state: State) => state.main.offers;
 const selectCity = (state: State) => state.main.city;
 const selectIsOffersLoading = (state: State) => state.main.isOffersLoading;
+const mainSelectors = {
+  selectOffers,
+  selectCity,
+  selectIsOffersLoading,
+};
 
 const selectCurrentUser = (state: State) => state.user.currentUser;
 const selectAuthorizationStatus = (state: State) => state.user.authorizationStatus;
+const userSelectors = {
+  selectCurrentUser,
+  selectAuthorizationStatus,
+};
 
-export {selectOffers, selectCity, selectAuthorizationStatus, selectIsOffersLoading, selectCurrentUser};
+export {mainSelectors, userSelectors};

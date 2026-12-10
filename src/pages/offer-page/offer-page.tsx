@@ -5,7 +5,7 @@ import { Comment } from '../../types/comment';
 import { PlacesListType } from '../../const';
 import { Navigate, useParams } from 'react-router-dom';
 import { useAppSelector } from '../../hooks';
-import { selectOffers } from '../../store/selectors';
+import { mainSelectors } from '../../store/selectors';
 
 type OfferPageProps = {
   comments: Comment[];
@@ -14,7 +14,7 @@ type OfferPageProps = {
 function OfferPage({comments}: OfferPageProps): JSX.Element {
   const {id: offerId} = useParams();
 
-  const offers = useAppSelector(selectOffers);
+  const offers = useAppSelector(mainSelectors.selectOffers);
   const offer = offers.find((value) => value.id === offerId);
 
   const similarOffers = offers.filter((value) => value.id !== offerId);

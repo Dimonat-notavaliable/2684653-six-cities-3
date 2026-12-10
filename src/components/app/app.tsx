@@ -12,7 +12,7 @@ import PublicRoute from '../public-route';
 import HistoryRouter from '../history-router';
 import { Comment } from '../../types/comment';
 import { useAppSelector } from '../../hooks';
-import { selectAuthorizationStatus, selectIsOffersLoading } from '../../store/selectors';
+import { userSelectors, mainSelectors } from '../../store/selectors';
 import browserHistory from '../../browser-history';
 
 type AppProps = {
@@ -20,8 +20,8 @@ type AppProps = {
 }
 
 function App({comments}: AppProps): JSX.Element {
-  const isOffersLoading = useAppSelector(selectIsOffersLoading);
-  const authStatus = useAppSelector(selectAuthorizationStatus);
+  const isOffersLoading = useAppSelector(mainSelectors.selectIsOffersLoading);
+  const authStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
 
   if (isOffersLoading || authStatus === AuthorizationStatus.Unknown) {
     return (

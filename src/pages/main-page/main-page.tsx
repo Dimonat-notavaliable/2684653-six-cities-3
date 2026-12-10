@@ -8,14 +8,14 @@ import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import { mainActions } from '../../store/slices/main';
 import { getCityOffers, offerSort } from '../../utils/offer';
-import { selectCity, selectOffers } from '../../store/selectors';
+import { mainSelectors } from '../../store/selectors';
 
 function MainPage(): JSX.Element {
   const [selectedOfferId, setSelectedOfferId] = useState<string | undefined>(undefined);
   const [selectedSortOption, setSelectedSortOption] = useState<SortType>(SortType.Default);
 
-  const offers = useAppSelector(selectOffers);
-  const selectedCity = useAppSelector(selectCity);
+  const offers = useAppSelector(mainSelectors.selectOffers);
+  const selectedCity = useAppSelector(mainSelectors.selectCity);
   const cityOffers = getCityOffers(selectedCity, offers);
 
   if (offerSort[selectedSortOption]) {
