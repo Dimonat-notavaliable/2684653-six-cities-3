@@ -5,10 +5,11 @@ import { APIRoute, AppRoute, AuthorizationStatus } from '../const';
 import { AuthData } from '../types/auth-data';
 import { UserData } from '../types/user-data';
 import { dropToken, saveToken } from '../services/token';
-import { Offer } from '../types/offer';
+import { DetailedOffer, Offer } from '../types/offer';
 import { mainActions } from './slices/main';
 import { userActions } from './slices/user';
 import { redirectToRoute } from './redirect-action';
+import { offerActions } from './slices/offer';
 
 type AppThunkConfig = {
   dispatch: AppDispatch;
@@ -23,6 +24,21 @@ export const fetchOffersAction = createAsyncThunk<void, undefined, AppThunkConfi
     const {data} = await api.get<Offer[]>(APIRoute.Offers);
     dispatch(mainActions.setOffersLoadingStatus(false));
     dispatch(mainActions.loadOffers(data));
+  }
+);
+
+export const fetchDetailedOfferAction = createAsyncThunk<void, DetailedOffer['id'], AppThunkConfig>(
+  'data/fetchDetailedOffer',
+  async (offerId, {dispatch, extra: api}) => {
+    try {
+      dispatch(offerActions.setOfferLoadingStatus(true));
+      const {data} = await api.get<DetailedOffer>(`${AppRoute.Offer}/${offerId}`);
+      dispatch(offerActions.setCurrentOffer(data));
+    } catch {
+      dispatch(offerActions.setCurrentOffer(null));
+    } finally {
+      dispatch(offerActions.setOfferLoadingStatus(false));
+    }
   }
 );
 

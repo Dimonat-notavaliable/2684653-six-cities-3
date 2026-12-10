@@ -3,10 +3,12 @@ import { createApi } from '../services/api';
 import { redirect } from '../middleware/redirect';
 import { mainSlice } from './slices/main';
 import { userSlice } from './slices/user';
+import { offerSlice } from './slices/offer';
 
 export const appReducer = combineReducers({
   [mainSlice.name]: mainSlice.reducer,
-  [userSlice.name]: userSlice.reducer
+  [userSlice.name]: userSlice.reducer,
+  [offerSlice.name]: offerSlice.reducer,
 });
 
 export const api = createApi();

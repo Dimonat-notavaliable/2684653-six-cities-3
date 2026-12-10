@@ -16,4 +16,11 @@ const userSelectors = {
   selectAuthorizationStatus,
 };
 
-export {mainSelectors, userSelectors};
+const selectCurrentOffer = (state: State) => state.offer.currentOffer;
+const selectIsOfferLoading = (state: State) => state.offer.isOfferLoading;
+const offerSelectors = {
+  selectCurrentOffer,
+  selectIsOfferLoading
+};
+
+export {mainSelectors, userSelectors, offerSelectors};
