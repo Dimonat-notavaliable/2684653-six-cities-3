@@ -2,11 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { AppDispatch, State } from '../types/state';
 import { AxiosInstance } from 'axios';
 import { APIRoute, AuthorizationStatus } from '../const';
-import { loadOffers, requireAuthorization, setOffersLoadingStatus } from './action';
 import { AuthData } from '../types/auth-data';
 import { UserData } from '../types/user-data';
 import { dropToken, saveToken } from '../services/token';
 import { Offer } from '../types/offer';
+import { mainActions } from './slices/main';
+import { userActions } from './slices/user';
 
 type AppThunkConfig = {
   dispatch: AppDispatch;
@@ -17,10 +18,10 @@ type AppThunkConfig = {
 export const fetchOffersAction = createAsyncThunk<void, undefined, AppThunkConfig>(
   'data/fetchOffers',
   async (_arg, {dispatch, extra: api}) => {
-    dispatch(setOffersLoadingStatus(true));
+    dispatch(mainActions.setOffersLoadingStatus(true));
     const {data} = await api.get<Offer[]>(APIRoute.Offers);
-    dispatch(setOffersLoadingStatus(false));
-    dispatch(loadOffers(data));
+    dispatch(mainActions.setOffersLoadingStatus(false));
+    dispatch(mainActions.loadOffers(data));
   }
 );
 
@@ -29,9 +30,9 @@ export const checkAuthAction = createAsyncThunk<void, undefined, AppThunkConfig>
   async (_arg, {dispatch, extra: api}) => {
     try {
       await api.get(APIRoute.Login);
-      dispatch(requireAuthorization(AuthorizationStatus.Auth));
+      dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
     } catch {
-      dispatch(requireAuthorization(AuthorizationStatus.NoAuth));
+      dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
     }
   }
 );
@@ -41,7 +42,7 @@ export const loginAction = createAsyncThunk<void, AuthData, AppThunkConfig>(
   async ({email, password}, {dispatch, extra: api}) => {
     const {data: {token}} = await api.post<UserData>(APIRoute.Login, {email, password});
     saveToken(token);
-    dispatch(requireAuthorization(AuthorizationStatus.Auth));
+    dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
   }
 );
 
@@ -50,6 +51,6 @@ export const logoutAction = createAsyncThunk<void, undefined, AppThunkConfig>(
   async (_arg, {dispatch, extra: api}) => {
     await api.delete(APIRoute.Logout);
     dropToken();
-    dispatch(requireAuthorization(AuthorizationStatus.NoAuth));
+    dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
   }
 );

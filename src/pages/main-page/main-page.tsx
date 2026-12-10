@@ -6,7 +6,7 @@ import { Cities, PlacesListType, SortType } from '../../const';
 import { City } from '../../types/offer';
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
-import { changeCity } from '../../store/action';
+import { mainActions } from '../../store/slices/main';
 import { getCityOffers, offerSort } from '../../utils/offer';
 import { selectCity, selectOffers } from '../../store/selectors';
 
@@ -29,7 +29,7 @@ function MainPage(): JSX.Element {
   };
 
   const handleCityClick = (city: City) => {
-    dispatch(changeCity(city));
+    dispatch(mainActions.changeCity(city));
   };
 
   const handleSortOptionClick = (sortOption: SortType) => {
