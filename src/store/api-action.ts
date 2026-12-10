@@ -1,13 +1,14 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { AppDispatch, State } from '../types/state';
 import { AxiosInstance } from 'axios';
-import { APIRoute, AuthorizationStatus } from '../const';
+import { APIRoute, AppRoute, AuthorizationStatus } from '../const';
 import { AuthData } from '../types/auth-data';
 import { UserData } from '../types/user-data';
 import { dropToken, saveToken } from '../services/token';
 import { Offer } from '../types/offer';
 import { mainActions } from './slices/main';
 import { userActions } from './slices/user';
+import { redirectToRoute } from './redirect-action';
 
 type AppThunkConfig = {
   dispatch: AppDispatch;
@@ -46,6 +47,7 @@ export const loginAction = createAsyncThunk<void, AuthData, AppThunkConfig>(
     saveToken(data.token);
     dispatch(userActions.setCurrentUser(data));
     dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
+    dispatch(redirectToRoute(AppRoute.Root));
   }
 );
 
