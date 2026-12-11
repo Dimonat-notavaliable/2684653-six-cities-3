@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { RequestStatus } from '../../const';
-import { fetchReviewsAction } from '../api-action';
+import { fetchReviewsAction, postReviewAction } from '../api-action';
 import { Comment } from '../../types/comment';
 
 type ReviewState = {
@@ -25,6 +25,16 @@ const reviewSlice = createSlice({
       })
       .addCase(fetchReviewsAction.rejected, (state) => {
         state.status = RequestStatus.Failed;
+      })
+      .addCase(postReviewAction.pending, (state) => {
+        state.status = RequestStatus.Loading;
+      })
+      .addCase(postReviewAction.fulfilled, (state, action) => {
+        state.status = RequestStatus.Success;
+        state.reviews.push(action.payload);
+      })
+      .addCase(postReviewAction.rejected, (state) => {
+        state.status = RequestStatus.Failed;
       });
   },
   initialState,
@@ -32,6 +42,6 @@ const reviewSlice = createSlice({
   reducers: {}
 });
 
-const reviewActions = {...reviewSlice.actions, fetchReviewsAction};
+const reviewActions = {...reviewSlice.actions, fetchReviewsAction, postReviewAction};
 
 export {reviewActions, reviewSlice};

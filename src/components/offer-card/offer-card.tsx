@@ -2,11 +2,9 @@ import ReviewForm from '../review-form';
 import ReviewsList from '../reviews-list';
 import { DetailedOffer } from '../../types/offer';
 import { capitalize } from '../../utils/utils';
-import { APIRoute, AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
+import { AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
 import { useAppSelector } from '../../hooks';
 import { userSelectors } from '../../store/selectors';
-import { UserReview } from '../../types/comment';
-import { api } from '../../store';
 
 type OfferProps = {
   offer: DetailedOffer;
@@ -15,15 +13,6 @@ type OfferProps = {
 export default function OfferCard({offer}: OfferProps): JSX.Element {
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
   const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
-
-  const handleReviewSubmit = (
-    {rating, review}: UserReview,
-    onResult: (ok: boolean) => void
-  ) => {
-    api.post(`${APIRoute.Comments}/${offer.id}`, {comment: review, rating: Number(rating)})
-      .then(() => onResult(true))
-      .catch(() => onResult(false));
-  };
 
   return (
     <div className="offer__container container">
@@ -101,7 +90,7 @@ export default function OfferCard({offer}: OfferProps): JSX.Element {
         </div>
         <section className="offer__reviews reviews">
           <ReviewsList />
-          {authorizationStatus === AuthorizationStatus.Auth && <ReviewForm handleFormSubmit={handleReviewSubmit} />}
+          {authorizationStatus === AuthorizationStatus.Auth && <ReviewForm />}
         </section>
       </div>
     </div>

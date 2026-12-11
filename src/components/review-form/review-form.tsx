@@ -1,5 +1,7 @@
 import { useState, ReactEventHandler } from 'react';
-import { UserReview } from '../../types/comment';
+import { useActionCreators, useAppSelector } from '../../hooks';
+import { reviewActions } from '../../store/slices/review';
+import { offerSelectors } from '../../store/selectors';
 
 type StarInputProps = {
   id: string;
@@ -7,13 +9,6 @@ type StarInputProps = {
   title: string;
   checked?: boolean;
   onChange?: ReactEventHandler<HTMLInputElement>;
-}
-
-type ReviewFormProps = {
-  handleFormSubmit: (
-    userReview: UserReview,
-    onResult: (ok: boolean) => void
-  ) => void;
 }
 
 const Ratings = [
@@ -45,11 +40,14 @@ function StarInput({id, value, title, checked, onChange}: StarInputProps): JSX.E
   );
 }
 
-export default function ReviewForm({handleFormSubmit}: ReviewFormProps): JSX.Element {
+export default function ReviewForm(): JSX.Element {
   const [userReview, setUserReview] = useState({
     rating: 0,
     review: ''
   });
+
+  const offer = useAppSelector(offerSelectors.selectOffer);
+  const {postReviewAction} = useActionCreators(reviewActions);
 
   const handleChange: ReactEventHandler<HTMLInputElement | HTMLTextAreaElement> = (evt) => {
     const {name, value} = evt.currentTarget;
@@ -58,13 +56,21 @@ export default function ReviewForm({handleFormSubmit}: ReviewFormProps): JSX.Ele
 
   const handleSubmit: ReactEventHandler<HTMLFormElement> = (evt) => {
     evt.preventDefault();
-    if (userReview.rating && userReview.review) {
-      handleFormSubmit(userReview, (result) => {
-        if (result) {
-          setUserReview({rating: 0, review: ''});
-        }
-      });
+
+    if (offer && userReview.rating && userReview.review) {
+      postReviewAction({
+        offerId: offer.id,
+        body: userReview
+      })
+        .unwrap()
+        .then(() =>
+          setUserReview({
+            rating: 0,
+            review: ''
+          })
+        );
     }
+
   };
 
   return (
@@ -83,6 +89,7 @@ export default function ReviewForm({handleFormSubmit}: ReviewFormProps): JSX.Ele
                 id={`${value}-stars`}
                 value={value}
                 title={title}
+                checked={value === Number(userReview.rating)}
                 onChange={handleChange}
               />
             )

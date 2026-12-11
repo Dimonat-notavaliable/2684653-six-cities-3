@@ -6,7 +6,7 @@ import { AuthData } from '../types/auth-data';
 import { UserData } from '../types/user-data';
 import { dropToken, saveToken } from '../services/token';
 import { DetailedOffer, Offer } from '../types/offer';
-import { Comment } from '../types/comment';
+import { Comment, UserReview } from '../types/comment';
 
 type AppThunkConfig = {
   dispatch: AppDispatch;
@@ -43,6 +43,14 @@ export const fetchReviewsAction = createAppAsyncThunk<Comment[], DetailedOffer['
   'review/fetchReviews',
   async (offerId, {extra: api}) => {
     const response = await api.get<Comment[]>(`${APIRoute.Comments}/${offerId}`);
+    return response.data;
+  }
+);
+
+export const postReviewAction = createAppAsyncThunk<Comment, {offerId: DetailedOffer['id']; body: UserReview}>(
+  'review/postReview',
+  async ({offerId, body}, {extra: api}) => {
+    const response = await api.post<Comment>(`${APIRoute.Comments}/${offerId}`, {comment: body.review, rating: Number(body.rating)});
     return response.data;
   }
 );
