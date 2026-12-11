@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AuthData } from '../../types/auth-data';
-import { useAppDispatch } from '../../hooks';
-import { loginAction } from '../../store/api-action';
+import { useActionCreators } from '../../hooks';
+import { userActions } from '../../store/slices/user';
 
 function LoginPage(): JSX.Element {
   const [loginData, setLoginData] = useState<AuthData>({
@@ -9,7 +9,7 @@ function LoginPage(): JSX.Element {
     password: ''
   });
 
-  const dispatch = useAppDispatch();
+  const {loginAction} = useActionCreators(userActions);
 
   const handleFieldChange: React.ChangeEventHandler<HTMLInputElement> = (evt) => {
     const {name, value} = evt.target;
@@ -20,7 +20,7 @@ function LoginPage(): JSX.Element {
     evt.preventDefault();
 
     if (loginData.email && loginData.password) {
-      dispatch(loginAction(loginData));
+      loginAction(loginData);
     }
   };
 

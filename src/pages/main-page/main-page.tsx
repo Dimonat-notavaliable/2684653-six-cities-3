@@ -5,31 +5,31 @@ import PlacesSortForm from '../../components/places-sort-form';
 import { Cities, PlacesListType, SortType } from '../../const';
 import { City } from '../../types/offer';
 import { useState } from 'react';
-import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useActionCreators, useAppSelector } from '../../hooks';
 import { mainActions } from '../../store/slices/main';
 import { getCityOffers, offerSort } from '../../utils/offer';
-import { selectCity, selectOffers } from '../../store/selectors';
+import { mainSelectors } from '../../store/selectors';
 
 function MainPage(): JSX.Element {
   const [selectedOfferId, setSelectedOfferId] = useState<string | undefined>(undefined);
   const [selectedSortOption, setSelectedSortOption] = useState<SortType>(SortType.Default);
 
-  const offers = useAppSelector(selectOffers);
-  const selectedCity = useAppSelector(selectCity);
+  const {changeCity} = useActionCreators(mainActions);
+
+  const offers = useAppSelector(mainSelectors.selectOffers);
+  const selectedCity = useAppSelector(mainSelectors.selectCity);
   const cityOffers = getCityOffers(selectedCity, offers);
 
   if (offerSort[selectedSortOption]) {
     cityOffers.sort(offerSort[selectedSortOption]);
   }
 
-  const dispatch = useAppDispatch();
-
   const handleListCardHover = (offerId?: string) => {
     setSelectedOfferId(offerId);
   };
 
   const handleCityClick = (city: City) => {
-    dispatch(mainActions.changeCity(city));
+    changeCity(city);
   };
 
   const handleSortOptionClick = (sortOption: SortType) => {

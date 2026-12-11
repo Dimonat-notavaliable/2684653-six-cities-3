@@ -1,17 +1,18 @@
 import ReviewForm from '../review-form';
 import ReviewsList from '../reviews-list';
-import { Offer } from '../../types/offer';
-import { Comment } from '../../types/comment';
+import { DetailedOffer } from '../../types/offer';
 import { capitalize } from '../../utils/utils';
-import { MAX_OFFER_RATING } from '../../const';
+import { AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
+import { useAppSelector } from '../../hooks';
+import { userSelectors } from '../../store/selectors';
 
 type OfferProps = {
-  offer: Offer;
-  comments: Comment[];
+  offer: DetailedOffer;
 }
 
-export default function OfferCard({offer, comments}: OfferProps): JSX.Element {
+export default function OfferCard({offer}: OfferProps): JSX.Element {
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
+  const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
 
   return (
     <div className="offer__container container">
@@ -88,8 +89,8 @@ export default function OfferCard({offer, comments}: OfferProps): JSX.Element {
           </div>
         </div>
         <section className="offer__reviews reviews">
-          <ReviewsList comments={comments} />
-          <ReviewForm />
+          <ReviewsList />
+          {authorizationStatus === AuthorizationStatus.Auth && <ReviewForm />}
         </section>
       </div>
     </div>

@@ -1,63 +1,81 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { AppDispatch, State } from '../types/state';
 import { AxiosInstance } from 'axios';
-import { APIRoute, AppRoute, AuthorizationStatus } from '../const';
+import { APIRoute } from '../const';
 import { AuthData } from '../types/auth-data';
 import { UserData } from '../types/user-data';
 import { dropToken, saveToken } from '../services/token';
-import { Offer } from '../types/offer';
-import { mainActions } from './slices/main';
-import { userActions } from './slices/user';
-import { redirectToRoute } from './redirect-action';
+import { DetailedOffer, Offer } from '../types/offer';
+import { Comment, UserReview } from '../types/comment';
 
 type AppThunkConfig = {
   dispatch: AppDispatch;
   state: State;
   extra: AxiosInstance;
 }
+const createAppAsyncThunk = createAsyncThunk.withTypes<AppThunkConfig>();
 
-export const fetchOffersAction = createAsyncThunk<void, undefined, AppThunkConfig>(
-  'data/fetchOffers',
-  async (_arg, {dispatch, extra: api}) => {
-    dispatch(mainActions.setOffersLoadingStatus(true));
-    const {data} = await api.get<Offer[]>(APIRoute.Offers);
-    dispatch(mainActions.setOffersLoadingStatus(false));
-    dispatch(mainActions.loadOffers(data));
+export const fetchOffersAction = createAppAsyncThunk<Offer[], undefined>(
+  'main/fetchOffers',
+  async (_arg, {extra: api}) => {
+    const response = await api.get<Offer[]>(APIRoute.Offers);
+    return response.data;
   }
 );
 
-export const checkAuthAction = createAsyncThunk<void, undefined, AppThunkConfig>(
+export const fetchOfferAction = createAppAsyncThunk<DetailedOffer, DetailedOffer['id']>(
+  'offer/fetchOffer',
+  async (offerId, {extra: api}) => {
+    const response = await api.get<DetailedOffer>(`${APIRoute.Offers}/${offerId}`);
+    return response.data;
+  }
+);
+
+export const fetchNearbyAction = createAppAsyncThunk<Offer[], DetailedOffer['id']>(
+  'offer/fetchNearby',
+  async (offerId, {extra: api}) => {
+    const response = await api.get<Offer[]>(`${APIRoute.Offers}/${offerId}/nearby`);
+    return response.data;
+  }
+);
+
+export const fetchReviewsAction = createAppAsyncThunk<Comment[], DetailedOffer['id']>(
+  'review/fetchReviews',
+  async (offerId, {extra: api}) => {
+    const response = await api.get<Comment[]>(`${APIRoute.Comments}/${offerId}`);
+    return response.data;
+  }
+);
+
+export const postReviewAction = createAppAsyncThunk<Comment, {offerId: DetailedOffer['id']; body: UserReview}>(
+  'review/postReview',
+  async ({offerId, body}, {extra: api}) => {
+    const response = await api.post<Comment>(`${APIRoute.Comments}/${offerId}`, {comment: body.review, rating: Number(body.rating)});
+    return response.data;
+  }
+);
+
+export const checkAuthAction = createAppAsyncThunk<UserData, undefined>(
   'user/checkAuth',
-  async (_arg, {dispatch, extra: api}) => {
-    try {
-      const {data} = await api.get<UserData>(APIRoute.Login);
-      dispatch(userActions.setCurrentUser(data));
-      dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
-    } catch {
-      dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
-    }
+  async (_arg, {extra: api}) => {
+    const response = await api.get<UserData>(APIRoute.Login);
+    return response.data;
   }
 );
 
-export const loginAction = createAsyncThunk<void, AuthData, AppThunkConfig>(
+export const loginAction = createAppAsyncThunk<UserData, AuthData>(
   'user/login',
-  async ({email, password}, {dispatch, extra: api}) => {
-    const {data} = await api.post<UserData>(APIRoute.Login, {email, password});
-
-    saveToken(data.token);
-    dispatch(userActions.setCurrentUser(data));
-    dispatch(userActions.requireAuthorization(AuthorizationStatus.Auth));
-    dispatch(redirectToRoute(AppRoute.Root));
+  async ({email, password}, {extra: api}) => {
+    const response = await api.post<UserData>(APIRoute.Login, {email, password});
+    saveToken(response.data.token);
+    return response.data;
   }
 );
 
-export const logoutAction = createAsyncThunk<void, undefined, AppThunkConfig>(
+export const logoutAction = createAppAsyncThunk<void, undefined>(
   'user/logout',
-  async (_arg, {dispatch, extra: api}) => {
+  async (_arg, {extra: api}) => {
     await api.delete(APIRoute.Logout);
-
     dropToken();
-    dispatch(userActions.setCurrentUser(null));
-    dispatch(userActions.requireAuthorization(AuthorizationStatus.NoAuth));
   }
 );

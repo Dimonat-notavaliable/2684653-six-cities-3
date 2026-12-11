@@ -22,6 +22,9 @@ export type Offer = {
   isFavorite: boolean;
   isPremium: boolean;
   rating: number;
+};
+
+export type DetailedOffer = Offer & {
   description: string;
   bedrooms: number;
   goods: string[];

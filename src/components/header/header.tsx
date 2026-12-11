@@ -1,25 +1,23 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import Logo from '../logo/logo';
 import { AppRoute, AuthorizationStatus } from '../../const';
-import { useAppDispatch, useAppSelector } from '../../hooks';
-import { selectAuthorizationStatus, selectCurrentUser } from '../../store/selectors';
-import { logoutAction } from '../../store/api-action';
+import { useActionCreators, useAppSelector } from '../../hooks';
+import { userSelectors } from '../../store/selectors';
+import { userActions } from '../../store/slices/user';
 
 type HeaderProps = {
   shouldRenderUser: boolean;
 }
 
 function Header({shouldRenderUser}: HeaderProps): JSX.Element {
-  const authorizationStatus = useAppSelector(selectAuthorizationStatus);
-  const currentUser = useAppSelector(selectCurrentUser);
+  const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
+  const currentUser = useAppSelector(userSelectors.selectUser);
 
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const {logoutAction} = useActionCreators(userActions);
 
   const handleSignOutClick: React.MouseEventHandler<HTMLAnchorElement> = (evt) => {
     evt.preventDefault();
-    dispatch(logoutAction());
-    navigate(AppRoute.Root);
+    logoutAction();
   };
 
   return (

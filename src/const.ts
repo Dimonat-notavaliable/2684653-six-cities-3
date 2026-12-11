@@ -37,7 +37,12 @@ export enum SortType {
 export enum APIRoute {
   Offers = '/offers',
   Login = '/login',
-  Logout = 'logout'
+  Logout = '/logout',
+  Comments = '/comments'
+}
+
+export enum RequestStatus {
+  Idle, Loading, Success, Failed
 }
 
 export const URL_MARKER_DEFAULT = './img/pin.svg';

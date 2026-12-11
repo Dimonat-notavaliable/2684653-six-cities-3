@@ -1,26 +1,39 @@
 import OfferCard from '../../components/offer-card';
 import PlacesList from '../../components/places-list';
 import Map from '../../components/map';
-import { Comment } from '../../types/comment';
-import { PlacesListType } from '../../const';
-import { Navigate, useParams } from 'react-router-dom';
-import { useAppSelector } from '../../hooks';
-import { selectOffers } from '../../store/selectors';
+import { PlacesListType, RequestStatus } from '../../const';
+import { useParams } from 'react-router-dom';
+import { useActionCreators, useAppSelector } from '../../hooks';
+import { offerSelectors } from '../../store/selectors';
+import { useEffect } from 'react';
+import LoadingPage from '../loading-page';
+import { offerActions } from '../../store/slices/offer';
+import { reviewActions } from '../../store/slices/review';
+import NotFoundPage from '../not-found-page';
 
-type OfferPageProps = {
-  comments: Comment[];
-};
-
-function OfferPage({comments}: OfferPageProps): JSX.Element {
+function OfferPage(): JSX.Element {
   const {id: offerId} = useParams();
 
-  const offers = useAppSelector(selectOffers);
-  const offer = offers.find((value) => value.id === offerId);
+  const offer = useAppSelector(offerSelectors.selectOffer);
+  const status = useAppSelector(offerSelectors.selectStatus);
+  const nearbyOffers = useAppSelector(offerSelectors.selectNearbyOffers);
 
-  const similarOffers = offers.filter((value) => value.id !== offerId);
+  const {fetchNearbyAction, fetchOfferAction} = useActionCreators(offerActions);
+  const {fetchReviewsAction} = useActionCreators(reviewActions);
 
-  if (offer === undefined) {
-    return <Navigate to='/'></Navigate>;
+  useEffect(() => {
+    if (offerId) {
+      Promise.all([fetchOfferAction(offerId), fetchNearbyAction(offerId), fetchReviewsAction(offerId)]);
+    }
+  }, [offerId, fetchNearbyAction, fetchOfferAction, fetchReviewsAction]);
+
+
+  if (status === RequestStatus.Loading || status === RequestStatus.Idle) {
+    return <LoadingPage />;
+  }
+
+  if (status === RequestStatus.Failed || offer === null) {
+    return <NotFoundPage/>;
   }
 
   return (
@@ -37,10 +50,10 @@ function OfferPage({comments}: OfferPageProps): JSX.Element {
             }
           </div>
         </div>
-        <OfferCard offer={offer} comments={comments} />
+        <OfferCard offer={offer} />
         <Map
           city={offer.city}
-          offers={similarOffers}
+          offers={nearbyOffers}
           className="offer__map map"
         />
       </section>
@@ -49,7 +62,7 @@ function OfferPage({comments}: OfferPageProps): JSX.Element {
           <h2 className="near-places__title">Other places in the neighbourhood</h2>
           <PlacesList
             type={PlacesListType.Offer}
-            offers={similarOffers}
+            offers={nearbyOffers}
           />
         </section>
       </div>

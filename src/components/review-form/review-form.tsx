@@ -1,12 +1,7 @@
 import { useState, ReactEventHandler } from 'react';
-
-const Ratings = [
-  {value: 5, title: 'perfect'},
-  {value: 4, title: 'good'},
-  {value: 3, title: 'not bad'},
-  {value: 2, title: 'badly'},
-  {value: 1, title: 'terribly'}
-];
+import { useActionCreators, useAppSelector } from '../../hooks';
+import { reviewActions } from '../../store/slices/review';
+import { offerSelectors } from '../../store/selectors';
 
 type StarInputProps = {
   id: string;
@@ -15,6 +10,14 @@ type StarInputProps = {
   checked?: boolean;
   onChange?: ReactEventHandler<HTMLInputElement>;
 }
+
+const Ratings = [
+  {value: 5, title: 'perfect'},
+  {value: 4, title: 'good'},
+  {value: 3, title: 'not bad'},
+  {value: 2, title: 'badly'},
+  {value: 1, title: 'terribly'}
+];
 
 function StarInput({id, value, title, checked, onChange}: StarInputProps): JSX.Element {
   return (
@@ -43,13 +46,39 @@ export default function ReviewForm(): JSX.Element {
     review: ''
   });
 
+  const offer = useAppSelector(offerSelectors.selectOffer);
+  const {postReviewAction} = useActionCreators(reviewActions);
+
   const handleChange: ReactEventHandler<HTMLInputElement | HTMLTextAreaElement> = (evt) => {
     const {name, value} = evt.currentTarget;
     setUserReview({...userReview, [name]: value});
   };
 
+  const handleSubmit: ReactEventHandler<HTMLFormElement> = (evt) => {
+    evt.preventDefault();
+
+    if (offer && userReview.rating && userReview.review) {
+      postReviewAction({
+        offerId: offer.id,
+        body: userReview
+      })
+        .unwrap()
+        .then(() =>
+          setUserReview({
+            rating: 0,
+            review: ''
+          })
+        );
+    }
+
+  };
+
   return (
-    <form className="reviews__form form" action="#" method="post">
+    <form
+      className="reviews__form form"
+      action="" method="post"
+      onSubmit={handleSubmit}
+    >
       <label className="reviews__label form__label" htmlFor="review">Your review</label>
       <div className="reviews__rating-form form__rating">
         {
@@ -60,6 +89,7 @@ export default function ReviewForm(): JSX.Element {
                 id={`${value}-stars`}
                 value={value}
                 title={title}
+                checked={value === Number(userReview.rating)}
                 onChange={handleChange}
               />
             )

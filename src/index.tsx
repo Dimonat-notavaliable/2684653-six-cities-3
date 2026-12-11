@@ -3,12 +3,12 @@ import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import App from './components/app/app';
-import { comments } from './mocks/reviews';
 import { store } from './store';
-import { checkAuthAction, fetchOffersAction } from './store/api-action';
+import { mainActions } from './store/slices/main';
+import { userActions } from './store/slices/user';
 
-store.dispatch(fetchOffersAction());
-store.dispatch(checkAuthAction());
+store.dispatch(mainActions.fetchOffersAction());
+store.dispatch(userActions.checkAuthAction());
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -18,9 +18,7 @@ root.render(
   <React.StrictMode>
     <Provider store={store}>
       <ToastContainer />
-      <App
-        comments={comments}
-      />
+      <App/>
     </Provider>
   </React.StrictMode>
 );
