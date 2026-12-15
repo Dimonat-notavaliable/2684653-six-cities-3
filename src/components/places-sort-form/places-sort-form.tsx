@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { memo, NamedExoticComponent, useRef } from 'react';
 import { SortType } from '../../const';
 
 type PlacesSortFormProps = {
@@ -15,7 +15,7 @@ const SortOptions: Record<SortType, string> = {
   [SortType.Rating]: 'Top rated first'
 };
 
-export default function PlacesSortForm({selectedOption, handleSortOptionClick}: PlacesSortFormProps): JSX.Element {
+const PlacesSortForm: NamedExoticComponent<PlacesSortFormProps> = memo(({selectedOption, handleSortOptionClick}: PlacesSortFormProps): JSX.Element => {
   const optionsRef = useRef<HTMLUListElement>(null);
 
   const handleSortingTypeClick: React.MouseEventHandler<HTMLSpanElement> = () => {
@@ -53,4 +53,8 @@ export default function PlacesSortForm({selectedOption, handleSortOptionClick}: 
       </ul>
     </form>
   );
-}
+});
+
+PlacesSortForm.displayName = 'PlacesSortForm';
+
+export default PlacesSortForm;

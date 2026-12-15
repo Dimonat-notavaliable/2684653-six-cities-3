@@ -4,12 +4,13 @@ import { AppRoute, AuthorizationStatus } from '../../const';
 import { useActionCreators, useAppSelector } from '../../hooks';
 import { userSelectors } from '../../store/selectors';
 import { userActions } from '../../store/slices/user';
+import { memo } from 'react';
 
 type HeaderProps = {
   shouldRenderUser: boolean;
 }
 
-function Header({shouldRenderUser}: HeaderProps): JSX.Element {
+const Header = memo(({shouldRenderUser}: HeaderProps): JSX.Element => {
   const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
   const currentUser = useAppSelector(userSelectors.selectUser);
 
@@ -76,6 +77,8 @@ function Header({shouldRenderUser}: HeaderProps): JSX.Element {
       </div>
     </header>
   );
-}
+});
+
+Header.displayName = 'Header';
 
 export default Header;
