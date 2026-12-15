@@ -4,6 +4,7 @@ import { capitalize } from '../../utils/utils';
 import { ImageSize } from '../../types/common';
 import { NavLink } from 'react-router-dom';
 import { AppRoute } from '../../const';
+import { memo } from 'react';
 
 type PlaceCardProps = {
   offer: Offer;
@@ -47,7 +48,7 @@ const getPlaceCardState = (cardType: PlaceCardType) => {
 };
 
 
-function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
+const PlaceCard = memo(({offer, type, onHover}: PlaceCardProps): JSX.Element => {
   const {articleClassName, imageClassName, infoClassName} = getPlaceCardState(type);
 
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
@@ -104,6 +105,8 @@ function PlaceCard({offer, type, onHover}: PlaceCardProps): JSX.Element {
       </article>
     </NavLink>
   );
-}
+});
+
+PlaceCard.displayName = 'PlaceCard';
 
 export default PlaceCard;

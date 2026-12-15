@@ -4,7 +4,7 @@ import Map from '../../components/map';
 import PlacesSortForm from '../../components/places-sort-form';
 import { Cities, PlacesListType, SortType } from '../../const';
 import { City } from '../../types/offer';
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useActionCreators, useAppSelector } from '../../hooks';
 import { mainActions } from '../../store/slices/main';
 import { getCityOffers, offerSort } from '../../utils/offer';
@@ -18,23 +18,26 @@ function MainPage(): JSX.Element {
 
   const offers = useAppSelector(mainSelectors.selectOffers);
   const selectedCity = useAppSelector(mainSelectors.selectCity);
-  const cityOffers = getCityOffers(selectedCity, offers);
+  const cityOffers = useMemo(
+    () => getCityOffers(selectedCity, offers),
+    [selectedCity, offers]
+  );
 
   if (offerSort[selectedSortOption]) {
     cityOffers.sort(offerSort[selectedSortOption]);
   }
 
-  const handleListCardHover = (offerId?: string) => {
+  const handleListCardHover = useCallback((offerId?: string) => {
     setSelectedOfferId(offerId);
-  };
+  }, []);
 
-  const handleCityClick = (city: City) => {
+  const handleCityClick = useCallback((city: City) => {
     changeCity(city);
-  };
+  }, [changeCity]);
 
-  const handleSortOptionClick = (sortOption: SortType) => {
+  const handleSortOptionClick = useCallback((sortOption: SortType) => {
     setSelectedSortOption(sortOption);
-  };
+  }, [setSelectedSortOption]);
 
   return (
     <main className="page__main page__main--index">
