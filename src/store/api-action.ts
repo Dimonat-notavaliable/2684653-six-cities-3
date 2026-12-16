@@ -23,6 +23,13 @@ export const fetchFavoritesAction = createAppAsyncThunk<Offer[], undefined>(
   }
 );
 
+export const postFavoriteAction = createAppAsyncThunk<DetailedOffer, {offerId: Offer['id']; status: 0 | 1}>(
+  'favorite/postFavorite',
+  async ({offerId, status}, {extra: api}) => {
+    const response = await api.post<DetailedOffer>(`${APIRoute.Favorite}/${offerId}/${status}`);
+    return response.data;
+  }
+);
 
 export const fetchOffersAction = createAppAsyncThunk<Offer[], undefined>(
   'main/fetchOffers',

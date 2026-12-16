@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { DetailedOffer, Offer } from '../../types/offer';
 import { RequestStatus } from '../../const';
-import { fetchNearbyAction, fetchOfferAction } from '../api-action';
+import { fetchNearbyAction, fetchOfferAction, postFavoriteAction } from '../api-action';
 
 type OfferState = {
   offer: DetailedOffer | null;
@@ -30,6 +30,15 @@ const offerSlice = createSlice({
       })
       .addCase(fetchNearbyAction.fulfilled, (state, action) => {
         state.nearby = action.payload;
+      })
+      .addCase(postFavoriteAction.fulfilled, (state, action) => {
+        if (
+          state.offer
+          && state.offer.id === action.payload.id
+          && state.offer.isFavorite !== action.payload.isFavorite
+        ) {
+          state.offer.isFavorite = action.payload.isFavorite;
+        }
       });
   },
   initialState,

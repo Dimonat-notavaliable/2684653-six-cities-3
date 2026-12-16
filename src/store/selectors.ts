@@ -1,4 +1,5 @@
 import { State } from '../types/state';
+import { Offer } from '../types/offer';
 
 const selectOffers = (state: State) => state.main.offers;
 const selectCity = (state: State) => state.main.city;
@@ -36,8 +37,10 @@ const reviewSelectors = {
 
 const selectFavorites = (state: State) => state.favorite.favorites;
 const selectFavoriteStatus = (state: State) => state.favorite.status;
+const selectIsFavoritePending = (offerId: Offer['id']) => (state: State) => state.favorite.pendingFavorites.includes(offerId);
 const favoriteSelectors = {
   selectFavorites,
+  selectIsFavoritePending,
   selectStatus: selectFavoriteStatus
 };
 
