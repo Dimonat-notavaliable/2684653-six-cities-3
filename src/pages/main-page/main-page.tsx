@@ -2,6 +2,7 @@ import PlacesList from '../../components/places-list';
 import CitiesList from '../../components/cities-list';
 import Map from '../../components/map';
 import PlacesSortForm from '../../components/places-sort-form';
+import PlacesEmpty from '../../components/places-empty';
 import { Cities, PlacesListType, SortType } from '../../const';
 import { City } from '../../types/offer';
 import { useCallback, useMemo, useState } from 'react';
@@ -41,36 +42,38 @@ function MainPage(): JSX.Element {
 
   return (
     <main className="page__main page__main--index">
-      <h1 className="visually-hidden">Cities</h1>
-      <div className="tabs">
-        <section className="locations container">
-          <CitiesList cities={Cities} selectedCity={selectedCity} onCityClick={handleCityClick} />
-        </section>
-      </div>
+      <CitiesList cities={Cities} selectedCity={selectedCity} onCityClick={handleCityClick} />
       <div className="cities">
-        <div className="cities__places-container container">
-          <section className="cities__places places">
-            <h2 className="visually-hidden">Places</h2>
-            <b className="places__found">{cityOffers.length} place{cityOffers.length > 1 && 's'} to stay in {selectedCity.name}</b>
-            <PlacesSortForm
-              selectedOption={selectedSortOption}
-              handleSortOptionClick={handleSortOptionClick}
-            />
-            <PlacesList
-              type={PlacesListType.Main}
-              offers={cityOffers}
-              onListCardHover={handleListCardHover}
-            />
-          </section>
-          <div className="cities__right-section">
-            <Map
-              city={selectedCity}
-              offers={cityOffers}
-              selectedOfferId={selectedOfferId}
-              className="cities__map map"
-            />
-          </div>
-        </div>
+        {
+          cityOffers.length === 0 && <PlacesEmpty city={selectedCity}/>
+        }
+        {
+          cityOffers.length > 0 && (
+            <div className="cities__places-container container">
+              <section className="cities__places places">
+                <h2 className="visually-hidden">Places</h2>
+                <b className="places__found">{cityOffers.length} place{cityOffers.length > 1 && 's'} to stay in {selectedCity.name}</b>
+                <PlacesSortForm
+                  selectedOption={selectedSortOption}
+                  handleSortOptionClick={handleSortOptionClick}
+                />
+                <PlacesList
+                  type={PlacesListType.Main}
+                  offers={cityOffers}
+                  onListCardHover={handleListCardHover}
+                />
+              </section>
+              <div className="cities__right-section">
+                <Map
+                  city={selectedCity}
+                  offers={cityOffers}
+                  selectedOfferId={selectedOfferId}
+                  className="cities__map map"
+                />
+              </div>
+            </div>
+          )
+        }
       </div>
     </main>
   );
