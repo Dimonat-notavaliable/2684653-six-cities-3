@@ -73,16 +73,18 @@ export const postReviewAction = createAppAsyncThunk<Comment, {offerId: DetailedO
 
 export const checkAuthAction = createAppAsyncThunk<UserData, undefined>(
   'user/checkAuth',
-  async (_arg, {extra: api}) => {
+  async (_arg, {extra: api, dispatch}) => {
     const response = await api.get<UserData>(APIRoute.Login);
+    dispatch(fetchFavoritesAction());
     return response.data;
   }
 );
 
 export const loginAction = createAppAsyncThunk<UserData, AuthData>(
   'user/login',
-  async ({email, password}, {extra: api}) => {
+  async ({email, password}, {extra: api, dispatch}) => {
     const response = await api.post<UserData>(APIRoute.Login, {email, password});
+    dispatch(fetchFavoritesAction());
     saveToken(response.data.token);
     return response.data;
   }
