@@ -15,6 +15,15 @@ type AppThunkConfig = {
 }
 const createAppAsyncThunk = createAsyncThunk.withTypes<AppThunkConfig>();
 
+export const fetchFavoritesAction = createAppAsyncThunk<Offer[], undefined>(
+  'favorite/fetchFavorites',
+  async (_arg, {extra: api}) => {
+    const response = await api.get<Offer[]>(APIRoute.Favorite);
+    return response.data;
+  }
+);
+
+
 export const fetchOffersAction = createAppAsyncThunk<Offer[], undefined>(
   'main/fetchOffers',
   async (_arg, {extra: api}) => {

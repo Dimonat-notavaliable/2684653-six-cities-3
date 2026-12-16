@@ -5,12 +5,14 @@ import { mainSlice } from './slices/main';
 import { userSlice } from './slices/user';
 import { offerSlice } from './slices/offer';
 import { reviewSlice } from './slices/review';
+import { favoriteSlice } from './slices/favorite';
 
 export const appReducer = combineReducers({
   [mainSlice.name]: mainSlice.reducer,
   [userSlice.name]: userSlice.reducer,
   [offerSlice.name]: offerSlice.reducer,
-  [reviewSlice.name]: reviewSlice.reducer
+  [reviewSlice.name]: reviewSlice.reducer,
+  [favoriteSlice.name]: favoriteSlice.reducer
 });
 
 export const api = createApi();

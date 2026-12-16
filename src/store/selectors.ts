@@ -34,4 +34,11 @@ const reviewSelectors = {
   selectStatus: selectReviewStatus
 };
 
-export {mainSelectors, userSelectors, offerSelectors, reviewSelectors};
+const selectFavorites = (state: State) => state.favorite.favorites;
+const selectFavoriteStatus = (state: State) => state.favorite.status;
+const favoriteSelectors = {
+  selectFavorites,
+  selectStatus: selectFavoriteStatus
+};
+
+export {mainSelectors, userSelectors, offerSelectors, reviewSelectors, favoriteSelectors};
