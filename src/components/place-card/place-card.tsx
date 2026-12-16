@@ -1,10 +1,13 @@
 import { Offer } from '../../types/offer';
-import { MAX_OFFER_RATING, PlaceCardType } from '../../const';
+import { AuthorizationStatus, MAX_OFFER_RATING, PlaceCardType } from '../../const';
 import { capitalize } from '../../utils/utils';
 import { ImageSize } from '../../types/common';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { AppRoute } from '../../const';
 import { memo } from 'react';
+import { favoriteActions } from '../../store/slices/favorite';
+import { useActionCreators, useAppSelector } from '../../hooks';
+import { favoriteSelectors, userSelectors } from '../../store/selectors';
 
 type PlaceCardProps = {
   offer: Offer;
@@ -53,6 +56,11 @@ const PlaceCard = memo(({offer, type, onHover}: PlaceCardProps): JSX.Element => 
 
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
 
+  const navigate = useNavigate();
+  const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
+  const isFavoritePending = useAppSelector(favoriteSelectors.selectIsFavoritePending(offer.id));
+  const {postFavoriteAction} = useActionCreators(favoriteActions);
+
   const handleMouseEnter = onHover ? () => {
     onHover(offer.id);
   } : undefined;
@@ -60,6 +68,18 @@ const PlaceCard = memo(({offer, type, onHover}: PlaceCardProps): JSX.Element => 
   const handleMouseLeave = onHover ? () => {
     onHover();
   } : undefined;
+
+  const handleFavoriteClick: React.MouseEventHandler<HTMLButtonElement> = (evt) => {
+    evt.preventDefault();
+    if (authorizationStatus === AuthorizationStatus.NoAuth) {
+      navigate(AppRoute.Login);
+    } else {
+      postFavoriteAction({
+        offerId: offer.id,
+        status: offer.isFavorite ? 0 : 1
+      });
+    }
+  };
 
   return (
     <NavLink to={`${AppRoute.Offer.split(':')[0]}${offer.id}`}>
@@ -84,7 +104,12 @@ const PlaceCard = memo(({offer, type, onHover}: PlaceCardProps): JSX.Element => 
               <b className="place-card__price-value">&euro;{offer.price}</b>
               <span className="place-card__price-text">&#47;&nbsp;night</span>
             </div>
-            <button className={`place-card__bookmark-button button${offer.isFavorite ? ' place-card__bookmark-button--active' : ''}`} type="button">
+            <button
+              className={`place-card__bookmark-button button${offer.isFavorite ? ' place-card__bookmark-button--active' : ''}`}
+              type="button"
+              disabled={isFavoritePending}
+              onClick={handleFavoriteClick}
+            >
               <svg className="place-card__bookmark-icon" width="18" height="19">
                 <use xlinkHref="#icon-bookmark"></use>
               </svg>

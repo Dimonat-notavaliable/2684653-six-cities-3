@@ -1,7 +1,7 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { Cities, RequestStatus } from '../../const';
 import { Offer, City } from '../../types/offer';
-import { fetchOffersAction } from '../api-action';
+import { fetchFavoritesAction, fetchOffersAction, logoutAction, postFavoriteAction } from '../api-action';
 
 type MainState = {
   city: City;
@@ -27,6 +27,23 @@ const mainSlice = createSlice({
       })
       .addCase(fetchOffersAction.rejected, (state) => {
         state.status = RequestStatus.Failed;
+      })
+      .addCase(postFavoriteAction.fulfilled, (state, action) => {
+        const offer = state.offers.find((value) => value.id === action.payload.id);
+        if (offer && offer.isFavorite !== action.payload.isFavorite) {
+          offer.isFavorite = action.payload.isFavorite;
+        }
+      })
+      .addCase(fetchFavoritesAction.fulfilled, (state, action) => {
+        const favoriteIds = action.payload.map((favorite) => favorite.id);
+        state.offers.forEach((offer) => {
+          offer.isFavorite = favoriteIds.includes(offer.id);
+        });
+      })
+      .addCase(logoutAction.fulfilled, (state) => {
+        state.offers.forEach((offer) => {
+          offer.isFavorite = false;
+        });
       });
   },
   initialState,

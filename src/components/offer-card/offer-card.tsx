@@ -2,9 +2,11 @@ import ReviewForm from '../review-form';
 import ReviewsList from '../reviews-list';
 import { DetailedOffer } from '../../types/offer';
 import { capitalize } from '../../utils/utils';
-import { AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
-import { useAppSelector } from '../../hooks';
-import { userSelectors } from '../../store/selectors';
+import { AppRoute, AuthorizationStatus, MAX_OFFER_RATING } from '../../const';
+import { useActionCreators, useAppSelector } from '../../hooks';
+import { favoriteSelectors, userSelectors } from '../../store/selectors';
+import { favoriteActions } from '../../store/slices/favorite';
+import { useNavigate } from 'react-router-dom';
 
 type OfferProps = {
   offer: DetailedOffer;
@@ -13,6 +15,22 @@ type OfferProps = {
 export default function OfferCard({offer}: OfferProps): JSX.Element {
   const offerPercentRating = Math.round((offer.rating / MAX_OFFER_RATING) * 100);
   const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
+  const navigate = useNavigate();
+
+  const isFavoritePending = useAppSelector(favoriteSelectors.selectIsFavoritePending(offer.id));
+  const {postFavoriteAction} = useActionCreators(favoriteActions);
+
+  const handleFavoriteClick: React.MouseEventHandler<HTMLButtonElement> = (evt) => {
+    evt.preventDefault();
+    if (authorizationStatus === AuthorizationStatus.NoAuth) {
+      navigate(AppRoute.Login);
+    } else {
+      postFavoriteAction({
+        offerId: offer.id,
+        status: offer.isFavorite ? 0 : 1
+      });
+    }
+  };
 
   return (
     <div className="offer__container container">
@@ -28,7 +46,12 @@ export default function OfferCard({offer}: OfferProps): JSX.Element {
           <h1 className="offer__name">
             {offer.title}
           </h1>
-          <button className={`offer__bookmark-button button${offer.isFavorite ? ' offer__bookmark-button--active' : ''}`} type="button">
+          <button
+            className={`offer__bookmark-button button${offer.isFavorite ? ' offer__bookmark-button--active' : ''}`}
+            type="button"
+            disabled={isFavoritePending}
+            onClick={handleFavoriteClick}
+          >
             <svg className="offer__bookmark-icon" width="31" height="33">
               <use xlinkHref="#icon-bookmark"></use>
             </svg>

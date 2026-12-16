@@ -15,6 +15,22 @@ type AppThunkConfig = {
 }
 const createAppAsyncThunk = createAsyncThunk.withTypes<AppThunkConfig>();
 
+export const fetchFavoritesAction = createAppAsyncThunk<Offer[], undefined>(
+  'favorite/fetchFavorites',
+  async (_arg, {extra: api}) => {
+    const response = await api.get<Offer[]>(APIRoute.Favorite);
+    return response.data;
+  }
+);
+
+export const postFavoriteAction = createAppAsyncThunk<DetailedOffer, {offerId: Offer['id']; status: 0 | 1}>(
+  'favorite/postFavorite',
+  async ({offerId, status}, {extra: api}) => {
+    const response = await api.post<DetailedOffer>(`${APIRoute.Favorite}/${offerId}/${status}`);
+    return response.data;
+  }
+);
+
 export const fetchOffersAction = createAppAsyncThunk<Offer[], undefined>(
   'main/fetchOffers',
   async (_arg, {extra: api}) => {
@@ -57,16 +73,18 @@ export const postReviewAction = createAppAsyncThunk<Comment, {offerId: DetailedO
 
 export const checkAuthAction = createAppAsyncThunk<UserData, undefined>(
   'user/checkAuth',
-  async (_arg, {extra: api}) => {
+  async (_arg, {extra: api, dispatch}) => {
     const response = await api.get<UserData>(APIRoute.Login);
+    dispatch(fetchFavoritesAction());
     return response.data;
   }
 );
 
 export const loginAction = createAppAsyncThunk<UserData, AuthData>(
   'user/login',
-  async ({email, password}, {extra: api}) => {
+  async ({email, password}, {extra: api, dispatch}) => {
     const response = await api.post<UserData>(APIRoute.Login, {email, password});
+    dispatch(fetchFavoritesAction());
     saveToken(response.data.token);
     return response.data;
   }
