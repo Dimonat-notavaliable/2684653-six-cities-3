@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import Logo from '../logo/logo';
 import { AppRoute, AuthorizationStatus } from '../../const';
 import { useActionCreators, useAppSelector } from '../../hooks';
-import { userSelectors } from '../../store/selectors';
+import { favoriteSelectors, userSelectors } from '../../store/selectors';
 import { userActions } from '../../store/slices/user';
 import { memo } from 'react';
 
@@ -13,6 +13,7 @@ type HeaderProps = {
 const Header = memo(({shouldRenderUser}: HeaderProps): JSX.Element => {
   const authorizationStatus = useAppSelector(userSelectors.selectAuthorizationStatus);
   const currentUser = useAppSelector(userSelectors.selectUser);
+  const favoritesCount = useAppSelector(favoriteSelectors.selectFavoritesCount);
 
   const {logoutAction} = useActionCreators(userActions);
 
@@ -38,9 +39,10 @@ const Header = memo(({shouldRenderUser}: HeaderProps): JSX.Element => {
                         <li className="header__nav-item user">
                           <NavLink className="header__nav-link header__nav-link--profile" to={AppRoute.Favorites}>
                             <div className="header__avatar-wrapper user__avatar-wrapper">
+                              <img className="user__avatar" src={currentUser.avatarUrl} alt="User Avatar" />
                             </div>
                             <span className="header__user-name user__name">{currentUser.email}</span>
-                            <span className="header__favorite-count">3</span>
+                            <span className="header__favorite-count">{favoritesCount}</span>
                           </NavLink>
                         </li>
                         <li className="header__nav-item">

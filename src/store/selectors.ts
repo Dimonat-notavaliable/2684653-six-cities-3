@@ -36,10 +36,12 @@ const reviewSelectors = {
 };
 
 const selectFavorites = (state: State) => state.favorite.favorites;
+const selectFavoritesCount = (state: State) => state.favorite.favorites.length;
 const selectFavoriteStatus = (state: State) => state.favorite.status;
 const selectIsFavoritePending = (offerId: Offer['id']) => (state: State) => state.favorite.pendingFavorites.includes(offerId);
 const favoriteSelectors = {
   selectFavorites,
+  selectFavoritesCount,
   selectIsFavoritePending,
   selectStatus: selectFavoriteStatus
 };
