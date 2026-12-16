@@ -1,5 +1,6 @@
 import { Cities } from '../../const';
 import CityFavorites from '../../components/city-favorites';
+import FavoritesEmptyPage from '../favorites-empty-page';
 import { City, Offer } from '../../types/offer';
 import { useAppSelector } from '../../hooks';
 import { favoriteSelectors } from '../../store/selectors';
@@ -8,6 +9,9 @@ const getCityFavorites = (city: City, favorites: Offer[]) => favorites.filter((o
 
 function FavoritesPage(): JSX.Element {
   const favorites = useAppSelector(favoriteSelectors.selectFavorites);
+  if (favorites.length === 0) {
+    return <FavoritesEmptyPage />;
+  }
 
   const favoriteGroups = (
     Cities
